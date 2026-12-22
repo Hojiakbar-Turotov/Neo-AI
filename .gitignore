@@ -1,0 +1,42 @@
+# Secrets, OAuth credentials & tokens (NEVER commit!)
+.env
+.env.*
+!.env.example
+*_tokens.json
+client_secret*.json
+gdrive_client_secrets.json
+telegram_config.json
+telegram_donations.json
+telegram_posted.json
+.gdrive_worker_creds.json
+gemini_api_key*
+*.pem
+*.key
+
+# Dependencies & build artifacts
+node_modules/
+android/
+ios/
+dist/
+.vercel/
+__pycache__/
+*.pyc
+
+# Studio heavy media outputs & logs
+studio/output/
+studio/temp*/
+studio/worker_temp*/
+output/
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.apk
+*.ipa
+*.aab
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

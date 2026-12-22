@@ -1,0 +1,12 @@
+{
+  "appId": "uz.neoai.platform",
+  "appName": "Neo AI",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "ios": {
+    "contentInset": "automatic"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

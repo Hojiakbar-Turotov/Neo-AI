@@ -1,0 +1,515 @@
+{
+  "app": "ADIZONE Türkçe",
+  "version": "1.0.0",
+  "generated_at": "2026-12-16T14:04:03.388563+00:00",
+  "total_words": 4583,
+  "total_modules": 49,
+  "topics": [
+    {
+      "id": "salomlashish",
+      "name": "Salomlashish va Muomala",
+      "icon": "👋",
+      "color": "#0D9488",
+      "count": 47
+    },
+    {
+      "id": "oila-odamlar",
+      "name": "Oila va Odamlar",
+      "icon": "👨‍👩‍👧",
+      "color": "#2563EB",
+      "count": 172
+    },
+    {
+      "id": "uy-buyumlar",
+      "name": "Uy va Buyumlar",
+      "icon": "🏠",
+      "color": "#D97706",
+      "count": 242
+    },
+    {
+      "id": "ovqat-ichimlik",
+      "name": "Ovqat va Ichimliklar",
+      "icon": "🍽️",
+      "color": "#EA580C",
+      "count": 224
+    },
+    {
+      "id": "kasb-ish",
+      "name": "Kasb va Ish Hayoti",
+      "icon": "💼",
+      "color": "#4F46E5",
+      "count": 356
+    },
+    {
+      "id": "talim-fan",
+      "name": "Ta'lim va Fan",
+      "icon": "📚",
+      "color": "#7C3AED",
+      "count": 501
+    },
+    {
+      "id": "sogliq-tana",
+      "name": "Sog'liq va Tana",
+      "icon": "🩺",
+      "color": "#E11D48",
+      "count": 253
+    },
+    {
+      "id": "sayohat-joylar",
+      "name": "Sayohat va Joylar",
+      "icon": "🧭",
+      "color": "#0284C7",
+      "count": 242
+    },
+    {
+      "id": "tabiat-obhavo",
+      "name": "Tabiat va Ob-havo",
+      "icon": "🌿",
+      "color": "#16A34A",
+      "count": 366
+    },
+    {
+      "id": "vaqt-sonlar",
+      "name": "Vaqt va Sonlar",
+      "icon": "⏳",
+      "color": "#CA8A04",
+      "count": 163
+    },
+    {
+      "id": "his-xarakter",
+      "name": "His-tuyg'u va Xarakter",
+      "icon": "💛",
+      "color": "#DB2777",
+      "count": 698
+    },
+    {
+      "id": "harakat-feillar",
+      "name": "Harakat va Fe'llar",
+      "icon": "⚡",
+      "color": "#059669",
+      "count": 449
+    },
+    {
+      "id": "kiyim-savdo",
+      "name": "Kiyim va Savdo",
+      "icon": "🛍️",
+      "color": "#9333EA",
+      "count": 93
+    },
+    {
+      "id": "madaniyat-sanat",
+      "name": "Madaniyat va San'at",
+      "icon": "🎭",
+      "color": "#BE185D",
+      "count": 286
+    },
+    {
+      "id": "jamiyat-huquq",
+      "name": "Jamiyat va Huquq",
+      "icon": "🏛️",
+      "color": "#334155",
+      "count": 319
+    },
+    {
+      "id": "texnologiya-media",
+      "name": "Texnologiya va Media",
+      "icon": "📱",
+      "color": "#0891B2",
+      "count": 172
+    }
+  ],
+  "books": [
+    {
+      "book_id": "adizone-a1",
+      "title": "ADIZONE A1 — O'zbeklar uchun Turkcha",
+      "short_title": "ADIZONE A1",
+      "level": "A1",
+      "source": "ADIZONE O'quv Markazi",
+      "accent": "#0D9488",
+      "word_count": 981,
+      "module_count": 8,
+      "size_kb": 589.8,
+      "svg_count": 981,
+      "modules": [
+        {
+          "module_id": "adizone-a1-m1",
+          "title": "1-modul (19-bet)",
+          "page": 19,
+          "word_count": 127
+        },
+        {
+          "module_id": "adizone-a1-m2",
+          "title": "2-modul (35-bet)",
+          "page": 35,
+          "word_count": 130
+        },
+        {
+          "module_id": "adizone-a1-m3",
+          "title": "3-modul (47-bet)",
+          "page": 47,
+          "word_count": 139
+        },
+        {
+          "module_id": "adizone-a1-m4",
+          "title": "4-modul (61-bet)",
+          "page": 61,
+          "word_count": 139
+        },
+        {
+          "module_id": "adizone-a1-m5",
+          "title": "5-modul (73-bet)",
+          "page": 73,
+          "word_count": 126
+        },
+        {
+          "module_id": "adizone-a1-m6",
+          "title": "6-modul (85-bet)",
+          "page": 85,
+          "word_count": 89
+        },
+        {
+          "module_id": "adizone-a1-m7",
+          "title": "7-modul (99-bet)",
+          "page": 99,
+          "word_count": 116
+        },
+        {
+          "module_id": "adizone-a1-m8",
+          "title": "8-modul (114-bet)",
+          "page": 114,
+          "word_count": 115
+        }
+      ]
+    },
+    {
+      "book_id": "adizone-a2",
+      "title": "ADIZONE A2 — O'zbeklar uchun Turkcha",
+      "short_title": "ADIZONE A2",
+      "level": "A2",
+      "source": "ADIZONE O'quv Markazi",
+      "accent": "#0284C7",
+      "word_count": 453,
+      "module_count": 5,
+      "size_kb": 284.1,
+      "svg_count": 453,
+      "modules": [
+        {
+          "module_id": "adizone-a2-m1",
+          "title": "1-modul (23-bet)",
+          "page": 23,
+          "word_count": 100
+        },
+        {
+          "module_id": "adizone-a2-m2",
+          "title": "2-modul (43-bet)",
+          "page": 43,
+          "word_count": 85
+        },
+        {
+          "module_id": "adizone-a2-m3",
+          "title": "3-modul (63-bet)",
+          "page": 63,
+          "word_count": 101
+        },
+        {
+          "module_id": "adizone-a2-m4",
+          "title": "4-modul (81-bet)",
+          "page": 81,
+          "word_count": 89
+        },
+        {
+          "module_id": "adizone-a2-m5",
+          "title": "5-modul (102-bet)",
+          "page": 102,
+          "word_count": 78
+        }
+      ]
+    },
+    {
+      "book_id": "istanbul-a1",
+      "title": "İstanbul Yabancılar İçin Türkçe A1",
+      "short_title": "İstanbul A1",
+      "level": "A1",
+      "source": "İstanbul Ders Kitabı",
+      "accent": "#059669",
+      "word_count": 743,
+      "module_count": 6,
+      "size_kb": 444.5,
+      "svg_count": 743,
+      "modules": [
+        {
+          "module_id": "istanbul-a1-u1",
+          "title": "1-modul: Merhaba",
+          "page": 20,
+          "word_count": 194
+        },
+        {
+          "module_id": "istanbul-a1-u2",
+          "title": "2-modul: Nerede?",
+          "page": 36,
+          "word_count": 146
+        },
+        {
+          "module_id": "istanbul-a1-u3",
+          "title": "3-modul: Ne Yapıyorsun?",
+          "page": 50,
+          "word_count": 161
+        },
+        {
+          "module_id": "istanbul-a1-u4",
+          "title": "4-modul: Benim Dünyam",
+          "page": 66,
+          "word_count": 46
+        },
+        {
+          "module_id": "istanbul-a1-u5",
+          "title": "5-modul: Zaman Zaman",
+          "page": 80,
+          "word_count": 113
+        },
+        {
+          "module_id": "istanbul-a1-u6",
+          "title": "6-modul: Çevremiz ve Biz",
+          "page": 96,
+          "word_count": 83
+        }
+      ]
+    },
+    {
+      "book_id": "istanbul-a2",
+      "title": "İstanbul Yabancılar İçin Türkçe A2",
+      "short_title": "İstanbul A2",
+      "level": "A2",
+      "source": "İstanbul Ders Kitabı",
+      "accent": "#2563EB",
+      "word_count": 752,
+      "module_count": 6,
+      "size_kb": 447.6,
+      "svg_count": 752,
+      "modules": [
+        {
+          "module_id": "istanbul-a2-u1",
+          "title": "1-modul: Gezelim Görelim",
+          "page": 22,
+          "word_count": 208
+        },
+        {
+          "module_id": "istanbul-a2-u2",
+          "title": "2-modul: Haberiniz Olsun",
+          "page": 36,
+          "word_count": 114
+        },
+        {
+          "module_id": "istanbul-a2-u3",
+          "title": "3-modul: Neler Olacak?",
+          "page": 50,
+          "word_count": 131
+        },
+        {
+          "module_id": "istanbul-a2-u4",
+          "title": "4-modul: Evvel Zaman İçinde",
+          "page": 66,
+          "word_count": 59
+        },
+        {
+          "module_id": "istanbul-a2-u5",
+          "title": "5-modul: Ne Olur Ne Olmaz",
+          "page": 80,
+          "word_count": 116
+        },
+        {
+          "module_id": "istanbul-a2-u6",
+          "title": "6-modul: Neler Yapabilirsiniz?",
+          "page": 94,
+          "word_count": 124
+        }
+      ]
+    },
+    {
+      "book_id": "istanbul-b1",
+      "title": "İstanbul Yabancılar İçin Türkçe B1",
+      "short_title": "İstanbul B1",
+      "level": "B1",
+      "source": "İstanbul Ders Kitabı",
+      "accent": "#7C3AED",
+      "word_count": 583,
+      "module_count": 6,
+      "size_kb": 347.7,
+      "svg_count": 583,
+      "modules": [
+        {
+          "module_id": "istanbul-b1-u1",
+          "title": "1-modul: Yeni Bir Hayat",
+          "page": 22,
+          "word_count": 122
+        },
+        {
+          "module_id": "istanbul-b1-u2",
+          "title": "2-modul: İş Dünyası",
+          "page": 38,
+          "word_count": 149
+        },
+        {
+          "module_id": "istanbul-b1-u3",
+          "title": "3-modul: Her Şeyin Başı Sağlık",
+          "page": 54,
+          "word_count": 141
+        },
+        {
+          "module_id": "istanbul-b1-u4",
+          "title": "4-modul: Eğitim Hayatı",
+          "page": 68,
+          "word_count": 52
+        },
+        {
+          "module_id": "istanbul-b1-u5",
+          "title": "5-modul: Hayallerimiz",
+          "page": 84,
+          "word_count": 33
+        },
+        {
+          "module_id": "istanbul-b1-u6",
+          "title": "6-modul: İnsanlar Konuşa Konuşa",
+          "page": 99,
+          "word_count": 86
+        }
+      ]
+    },
+    {
+      "book_id": "istanbul-b2",
+      "title": "İstanbul Yabancılar İçin Türkçe B2",
+      "short_title": "İstanbul B2",
+      "level": "B2",
+      "source": "İstanbul Ders Kitabı",
+      "accent": "#D97706",
+      "word_count": 321,
+      "module_count": 6,
+      "size_kb": 194.2,
+      "svg_count": 321,
+      "modules": [
+        {
+          "module_id": "istanbul-b2-u1",
+          "title": "1-modul: Leyleği Havada Görmek",
+          "page": 22,
+          "word_count": 35
+        },
+        {
+          "module_id": "istanbul-b2-u2",
+          "title": "2-modul: Geçmişten Günümüze",
+          "page": 42,
+          "word_count": 63
+        },
+        {
+          "module_id": "istanbul-b2-u3",
+          "title": "3-modul: Bir Yudum İnsan",
+          "page": 58,
+          "word_count": 52
+        },
+        {
+          "module_id": "istanbul-b2-u4",
+          "title": "4-modul: Bana Her Şey Yakışır",
+          "page": 72,
+          "word_count": 39
+        },
+        {
+          "module_id": "istanbul-b2-u5",
+          "title": "5-modul: Harikalar Diyarı",
+          "page": 88,
+          "word_count": 42
+        },
+        {
+          "module_id": "istanbul-b2-u6",
+          "title": "6-modul: Şaştım Kaldım!",
+          "page": 108,
+          "word_count": 90
+        }
+      ]
+    },
+    {
+      "book_id": "istanbul-c1",
+      "title": "İstanbul Yabancılar İçin Türkçe C1+",
+      "short_title": "İstanbul C1+",
+      "level": "C1+",
+      "source": "İstanbul Ders Kitabı",
+      "accent": "#E11D48",
+      "word_count": 750,
+      "module_count": 12,
+      "size_kb": 453.2,
+      "svg_count": 750,
+      "modules": [
+        {
+          "module_id": "istanbul-c1-u1",
+          "title": "1-modul: Zaman",
+          "page": 30,
+          "word_count": 87
+        },
+        {
+          "module_id": "istanbul-c1-u2",
+          "title": "2-modul: Aşk Olsun",
+          "page": 48,
+          "word_count": 132
+        },
+        {
+          "module_id": "istanbul-c1-u3",
+          "title": "3-modul: İşini Şansa Bırakma",
+          "page": 64,
+          "word_count": 63
+        },
+        {
+          "module_id": "istanbul-c1-u4",
+          "title": "4-modul: Bir Maruzatım Var",
+          "page": 78,
+          "word_count": 58
+        },
+        {
+          "module_id": "istanbul-c1-u5",
+          "title": "5-modul: Film Şeridi Gibi",
+          "page": 98,
+          "word_count": 58
+        },
+        {
+          "module_id": "istanbul-c1-u6",
+          "title": "6-modul: Bilgi Dünyası",
+          "page": 114,
+          "word_count": 25
+        },
+        {
+          "module_id": "istanbul-c1-u7",
+          "title": "7-modul: Sanat Sanat İçindir",
+          "page": 128,
+          "word_count": 25
+        },
+        {
+          "module_id": "istanbul-c1-u8",
+          "title": "8-modul: Suç ve Ceza",
+          "page": 142,
+          "word_count": 50
+        },
+        {
+          "module_id": "istanbul-c1-u9",
+          "title": "9-modul: Hayata Gülümse",
+          "page": 158,
+          "word_count": 73
+        },
+        {
+          "module_id": "istanbul-c1-u10",
+          "title": "10-modul: Yastık Altı",
+          "page": 176,
+          "word_count": 28
+        },
+        {
+          "module_id": "istanbul-c1-u11",
+          "title": "11-modul: Dünya",
+          "page": 190,
+          "word_count": 74
+        },
+        {
+          "module_id": "istanbul-c1-u12",
+          "title": "12-modul: Dördüncü Kuvvet: Medya",
+          "page": 214,
+          "word_count": 77
+        }
+      ]
+    }
+  ]
+}

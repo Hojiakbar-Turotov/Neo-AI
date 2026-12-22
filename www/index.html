@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Neo AI — Video Darslar, Darsliklar, Testlar va Sertifikatlash</title>
+  <meta name="description" content="Neo AI — 77+ tilda video darslar, #Shorts, A1–C1+ darsliklar, interaktiv testlar, sertifikatlash va to'liq oflayn PWA ilova (Kompyuter, Android, iOS)." />
+  <meta name="theme-color" content="#0284c7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Neo AI" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./css/neo.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Asosiy kontentga o'tish</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" data-route="home" aria-label="Neo AI bosh sahifa">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-text">
+          <strong>Neo AI</strong>
+          <small>Ta'lim Platformasi</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Asosiy">
+        <button
+          type="button"
+          class="menu-toggle"
+          id="btn-menu-toggle"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <span>Menyu</span>
+        </button>
+
+        <ul id="nav-links" class="nav-links">
+          <li><a href="#home" data-route="home" aria-current="page">Bosh sahifa</a></li>
+          <li><a href="#videos" data-route="videos">Video Darslar</a></li>
+          <li><a href="#books" data-route="books">Darsliklar</a></li>
+          <li><a href="#tests" data-route="tests">Testlar</a></li>
+          <li><a href="#certificates" data-route="certificates">Sertifikat</a></li>
+          <li><a href="#install" data-route="install">O'rnatish / Oflayn</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <span class="conn-badge" id="conn-badge" title="Internet holati">
+          <span class="conn-dot" aria-hidden="true"></span>
+          <span id="conn-label">Onlayn</span>
+        </span>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-install-pwa">
+          <span aria-hidden="true">📲</span>
+          <span>O'rnatish</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <div id="app-view" class="app-view">
+      <div class="loading-box">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Neo AI yuklanmoqda...</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>Neo AI</strong> — Video darslar, darsliklar, interaktiv testlar va sertifikatlash platformasi.
+      </div>
+      <div class="footer-links">
+        <a href="https://www.youtube.com/@hojiakbarturatov" target="_blank" rel="noopener noreferrer">YouTube Kanal</a>
+        <a href="https://t.me/alllessons_bot" target="_blank" rel="noopener noreferrer">PDF Bot (@alllessons_bot)</a>
+        <a href="https://t.me/all_lessons_for_you" target="_blank" rel="noopener noreferrer">Telegram Kanal</a>
+        <a href="https://taps.uz/hojiakbarturatov" target="_blank" rel="noopener noreferrer">Qo'llab-quvvatlash (Taps.uz)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Yagona aria-live e'lon qiluvchi -->
+  <div id="live-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Video Modal (native <dialog>, no redundant role="dialog" or aria-modal) -->
+  <dialog id="video-modal" class="neo-dialog neo-dialog-wide" closedby="any" aria-labelledby="video-modal-title">
+    <div class="dialog-head">
+      <h1 id="video-modal-title" class="dialog-title">Video Dars</h1>
+      <button type="button" class="icon-btn" id="video-modal-close" aria-label="Videoni yopish">✕</button>
+    </div>
+    <div class="dialog-body" id="video-modal-body"></div>
+  </dialog>
+
+  <!-- O'rnatish & Oflayn Modal -->
+  <dialog id="install-modal" class="neo-dialog" closedby="any" aria-labelledby="install-modal-title">
+    <div class="dialog-head">
+      <h1 id="install-modal-title" class="dialog-title">Neo AI ilovasini o'rnatish</h1>
+      <button type="button" class="icon-btn" id="install-modal-close" aria-label="Oynani yopish">✕</button>
+    </div>
+    <div class="dialog-body" id="install-modal-body"></div>
+  </dialog>
+
+  <script type="module" src="./js/neo-app.js"></script>
+</body>
+</html>

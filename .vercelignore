@@ -1,0 +1,15 @@
+.env
+.env.*
+data_raw/
+scripts/
+__pycache__/
+node_modules/
+android/
+ios/
+dist/
+.git/
+.github/
+*.py
+*.md
+package.json
+capacitor.config.json

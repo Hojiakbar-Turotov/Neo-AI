@@ -1,0 +1,25 @@
+{
+  "name": "youtube",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@google/genai": "^3.9.0",
+    "@ngrok/ngrok": "^1.8.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "ffmpeg-static": "^5.3.0",
+    "googleapis": "^186.0.0",
+    "msedge-tts": "^2.1.0",
+    "pptxgenjs": "^4.0.1",
+    "puppeteer-core": "^25.13.0",
+    "qrcode": "^1.5.4"
+  }
+}
