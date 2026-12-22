@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'neo-ai-shell-v1';
+const SHELL_CACHE = 'neo-ai-shell-v2';
 const PACK_PREFIX = 'neo-ai-pack-';
 
 const SHELL_ASSETS = [
@@ -40,6 +40,11 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Never cache Admin, Serverless API, or downloadable portable ZIPs
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/admin') || url.pathname.startsWith('/downloads/')) {
+    return;
+  }
 
   // Network-first for JSON catalogs so fresh YouTube videos arrive online, cached offline
   if (url.pathname.endsWith('/catalog.json') || url.pathname.endsWith('/videos_catalog.json')) {

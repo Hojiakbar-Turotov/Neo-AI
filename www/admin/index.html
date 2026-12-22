@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Neo AI Admin — Monitoring, Klaster va Boshqaruv</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
+  <link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+  <div id="login-view" class="login-screen">
+    <form id="login-form" class="login-card">
+      <div class="brand-center">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <h1>Neo AI Admin</h1>
+        <p>Monitoring, Mobil Ilova, Klaster va Hetzner boshqaruv paneli</p>
+      </div>
+      <div class="field">
+        <label for="admin-user">Login</label>
+        <input id="admin-user" name="username" type="text" autocomplete="username" required placeholder="admin" />
+      </div>
+      <div class="field">
+        <label for="admin-pass">Parol</label>
+        <input id="admin-pass" name="password" type="password" autocomplete="current-password" required placeholder="•••••" />
+      </div>
+      <div id="login-error" class="login-error" role="alert" hidden></div>
+      <button type="submit" class="btn btn-primary btn-full" id="login-submit">🔐 Kirish</button>
+      <a class="back-link" href="/">← Asosiy Neo AI saytiga qaytish</a>
+    </form>
+  </div>
+
+  <div id="dashboard-view" class="dashboard-shell" hidden>
+    <header class="adm-header">
+      <div class="adm-header-inner">
+        <div class="adm-brand">
+          <span class="brand-mark sm" aria-hidden="true">N</span>
+          <div>
+            <strong>Neo AI Admin</strong>
+            <small id="adm-subtitle">Boshqaruv paneli</small>
+          </div>
+        </div>
+        <div class="adm-actions">
+          <span id="live-pill" class="pill pill-amber">Snapshot</span>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-refresh-all">↻ Yangilash</button>
+          <a href="/" class="btn btn-outline btn-sm">Sayt</a>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-logout">Chiqish</button>
+        </div>
+      </div>
+      <nav class="adm-nav" aria-label="Admin bo'limlari">
+        <button type="button" class="nav-tab active" data-tab="monitoring">📊 Monitoring</button>
+        <button type="button" class="nav-tab" data-tab="logs">📜 Hodisalar va Loglar</button>
+        <button type="button" class="nav-tab" data-tab="mobile">📱 Mobil Ilova</button>
+        <button type="button" class="nav-tab" data-tab="cluster">🖥️ Klaster &amp; ZIP</button>
+        <button type="button" class="nav-tab" data-tab="infra">☁️ Hetzner &amp; Firebase</button>
+      </nav>
+    </header>
+
+    <div id="default-creds-banner" class="warn-banner" hidden>
+      ⚠️ Xavfsizlik eslatmasi: hozircha standart <code>admin / admin</code> paroli ishlatilmoqda. Ishga tushirgandan so'ng Vercel → Settings → Environment Variables da <code>ADMIN_USER</code>, <code>ADMIN_PASS</code> va <code>ADMIN_SESSION_SECRET</code> ni o'zgartirishni unutmang.
+    </div>
+
+    <main id="admin-main" class="adm-main">
+      <div id="adm-content"></div>
+    </main>
+  </div>
+
+  <dialog id="admin-dialog" class="adm-dialog" closedby="any" aria-labelledby="admin-dialog-title">
+    <div class="dialog-head">
+      <h1 id="admin-dialog-title">Ma'lumot</h1>
+      <button type="button" class="icon-btn" id="admin-dialog-close" aria-label="Yopish">✕</button>
+    </div>
+    <div id="admin-dialog-body" class="dialog-body"></div>
+  </dialog>
+
+  <script type="module" src="/admin/admin.js"></script>
+</body>
+</html>
