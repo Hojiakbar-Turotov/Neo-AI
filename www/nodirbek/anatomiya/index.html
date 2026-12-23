@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Anatomiya testi — Aralash savollar | Nodirbek</title>
+  <meta name="description" content="Odam anatomiyasi va fiziologiyasidan 400 ta savol bazasi: 20–50 aralash savol va A/B/C/D aralash javob variantlari bilan qulay mashq va imtihon testi." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0284c7" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/nodirbek/nodirbek.css" />
+</head>
+<body data-page="quiz" data-subject="anatomiya" data-ui-lang="uz">
+  <a href="#main-content" class="skip-link visually-hidden">Asosiy kontentga o'tish</a>
+
+  <header class="nb-header">
+    <div class="nb-header-inner">
+      <a href="/nodirbek" class="nb-brand" id="brand-home">
+        <span class="nb-mark" aria-hidden="true">A</span>
+        <span class="nb-brand-text">
+          <strong>Anatomiya testi</strong>
+          <small>Nodirbek Test</small>
+        </span>
+      </a>
+      <nav class="nb-header-actions" aria-label="Sahifa boshqaruvi">
+        <a href="/nodirbek/english" class="btn btn-outline btn-sm" lang="en">
+          <span aria-hidden="true">📘</span> English
+        </a>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-jump-history">
+          <span aria-hidden="true">📊</span> Tarix
+        </button>
+        <a href="/nodirbek" class="btn btn-outline btn-sm">
+          <span aria-hidden="true">←</span> Bosh sahifa
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="nb-main">
+    <!-- Loading / Error Banner -->
+    <section id="load-state" class="card load-card" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="load-state-text">Anatomiya savollar bazasi yuklanmoqda…</p>
+      <button type="button" class="btn btn-primary" id="btn-retry-load" hidden>Qayta yuklash</button>
+    </section>
+
+    <!-- SETUP VIEW -->
+    <section id="setup-view" hidden>
+      <div class="hero-card">
+        <div class="hero-badges">
+          <span class="badge" id="stat-subject-badge">400 ta savol</span>
+          <span class="badge">20–50 aralash savol</span>
+          <span class="badge">A/B/C/D javoblar aralashadi</span>
+        </div>
+        <h1>Anatomiya testi</h1>
+        <p class="hero-desc">
+          Odam anatomiyasi va fiziologiyasi bo'yicha 400 ta savol bazasidan har urinishda tasodifiy savollar
+          va aralash javob variantlari tuziladi.
+        </p>
+      </div>
+
+      <form id="setup-form" class="card setup-card" aria-labelledby="setup-heading">
+        <h2 id="setup-heading" class="card-title">Test sozlamalari</h2>
+
+        <fieldset class="nb-fieldset">
+          <legend>1. Savollar soni (20–50)</legend>
+          <div class="count-header">
+            <label for="count-range" class="count-label">Tanlangan miqdor:</label>
+            <output id="count-output" for="count-range" class="count-pill">30 ta savol</output>
+          </div>
+          <div class="preset-row" role="group" aria-label="Tezkor savollar soni">
+            <button type="button" class="preset-btn" data-count="20">20</button>
+            <button type="button" class="preset-btn" data-count="25">25</button>
+            <button type="button" class="preset-btn active" data-count="30" aria-pressed="true">30</button>
+            <button type="button" class="preset-btn" data-count="40">40</button>
+            <button type="button" class="preset-btn" data-count="50">50</button>
+          </div>
+          <div class="range-wrap">
+            <span class="range-bound" aria-hidden="true">20</span>
+            <input type="range" id="count-range" name="count" min="20" max="50" step="1" value="30" />
+            <span class="range-bound" aria-hidden="true">50</span>
+          </div>
+        </fieldset>
+
+        <fieldset class="nb-fieldset">
+          <legend>2. Ishlash rejimi</legend>
+          <div class="radio-grid cols-2">
+            <div class="radio-card">
+              <input type="radio" id="mode-practice" name="mode" value="practice" class="visually-hidden" checked />
+              <label for="mode-practice">
+                <span class="rc-icon" aria-hidden="true">⚡</span>
+                <span class="rc-body">
+                  <strong>Mashq rejimi</strong>
+                  <small>Har bir javobdan keyin darhol to'g'ri/xato ko'rsatiladi</small>
+                </span>
+                <span class="rc-check" aria-hidden="true">✓</span>
+              </label>
+            </div>
+
+            <div class="radio-card">
+              <input type="radio" id="mode-exam" name="mode" value="exam" class="visually-hidden" />
+              <label for="mode-exam">
+                <span class="rc-icon" aria-hidden="true">🎓</span>
+                <span class="rc-body">
+                  <strong>Imtihon rejimi</strong>
+                  <small>Javoblarni o'zgartirish mumkin, natija yakunida chiqadi</small>
+                </span>
+                <span class="rc-check" aria-hidden="true">✓</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="checkbox-row" id="auto-next-wrap">
+            <input type="checkbox" id="auto-next" name="autoNext" />
+            <label for="auto-next">Mashq rejimida to'g'ri javobdan so'ng avtomatik keyingi savolga o'tish</label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-full" id="btn-start-quiz">
+          🚀 Testni boshlash
+        </button>
+      </form>
+
+      <section id="history-section" class="card history-card" aria-labelledby="history-heading">
+        <div class="history-head">
+          <h2 id="history-heading" class="card-title">So'nggi natijalar</h2>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-history" hidden>Tarixni tozalash</button>
+        </div>
+        <div id="history-summary" class="summary-stats" hidden></div>
+        <div id="history-list" class="history-list">
+          <p class="empty-msg">Hali tugallangan Anatomiya testlari yo'q. Birinchi testni boshlang!</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="quiz-view" hidden aria-label="Faol test">
+      <div class="quiz-topbar card">
+        <div class="quiz-top-row">
+          <div class="quiz-meta-left">
+            <span id="quiz-subject-badge" class="badge badge-sky">Anatomiya</span>
+            <span id="quiz-counter" class="quiz-counter">Savol 1 / 30</span>
+          </div>
+          <div class="quiz-meta-right">
+            <span id="quiz-timer" class="timer-pill" aria-label="Sarflangan vaqt">00:00</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-map" aria-expanded="false" aria-controls="question-map">
+              🗺️ Savollar
+            </button>
+            <button type="button" class="btn btn-danger-soft btn-sm" id="btn-exit-quiz">Chiqish</button>
+          </div>
+        </div>
+
+        <div class="quiz-progress-wrap">
+          <progress id="quiz-progress" max="30" value="1" aria-label="Test jarayoni"></progress>
+          <div id="quiz-live-score" class="quiz-live-score"></div>
+        </div>
+
+        <div id="question-map" class="question-map" hidden>
+          <div class="map-legend">
+            <span><i class="dot dot-current"></i> Joriy</span>
+            <span><i class="dot dot-correct"></i> To'g'ri</span>
+            <span><i class="dot dot-wrong"></i> Xato</span>
+            <span><i class="dot dot-answered"></i> Belgilangan</span>
+          </div>
+          <div id="question-map-grid" class="map-grid" role="group" aria-label="Savollar raqami bo'yicha o'tish"></div>
+        </div>
+      </div>
+
+      <article id="question-card" class="card question-card">
+        <div class="q-card-meta">
+          <span id="q-item-subject" class="badge badge-sky">Anatomiya</span>
+          <span id="q-item-origin" class="q-origin">Baza #1</span>
+          <span class="kbd-hint">Klaviatura: 1–4 / ← →</span>
+        </div>
+
+        <h2 id="question-text" class="question-text" tabindex="-1"></h2>
+
+        <div id="options-list" class="options-list" role="group" aria-label="Javob variantlari"></div>
+
+        <div id="instant-feedback" class="instant-feedback" role="status" aria-live="polite" hidden></div>
+      </article>
+
+      <div class="quiz-actions">
+        <button type="button" class="btn btn-outline" id="btn-prev">← Oldingi</button>
+        <button type="button" class="btn btn-emerald" id="btn-finish">✅ Yakunlash</button>
+        <button type="button" class="btn btn-primary" id="btn-next">Keyingi →</button>
+      </div>
+    </section>
+
+    <!-- RESULT VIEW -->
+    <section id="result-view" hidden aria-label="Test natijasi">
+      <div class="card result-hero">
+        <div id="result-grade-badge" class="grade-circle">0%</div>
+        <h2 id="result-title" class="result-title" tabindex="-1">Natija</h2>
+        <p id="result-subtitle" class="result-subtitle"></p>
+
+        <div class="result-stats-grid">
+          <div class="stat-box stat-ok">
+            <strong id="res-correct">0</strong>
+            <span>To'g'ri</span>
+          </div>
+          <div class="stat-box stat-err">
+            <strong id="res-wrong">0</strong>
+            <span>Xato</span>
+          </div>
+          <div class="stat-box stat-skip">
+            <strong id="res-skipped">0</strong>
+            <span>Belgilanmagan</span>
+          </div>
+          <div class="stat-box stat-time">
+            <strong id="res-time">00:00</strong>
+            <span>Vaqt</span>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="btn-restart-fresh">🔄 Yangi aralash test</button>
+          <button type="button" class="btn btn-amber" id="btn-retry-wrong" hidden>❌ Xatolarni qayta ishlash</button>
+          <button type="button" class="btn btn-outline" id="btn-back-setup">⚙️ Sozlamalar</button>
+        </div>
+      </div>
+
+      <section class="card review-card" aria-labelledby="review-heading">
+        <div class="review-head">
+          <h3 id="review-heading" class="card-title">Javoblar tahlili</h3>
+          <div class="filter-row" role="group" aria-label="Javoblarni filtrlash">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Barchasi</button>
+            <button type="button" class="filter-btn" data-filter="wrong" aria-pressed="false">Xatolar</button>
+            <button type="button" class="filter-btn" data-filter="correct" aria-pressed="false">To'g'rilar</button>
+          </div>
+        </div>
+        <div id="review-list" class="review-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="nb-footer">
+    <p>Nodirbek uchun maxsus tayyorlangan · <a href="/nodirbek">Testlar</a> · <a href="/">Neo AI</a></p>
+  </footer>
+
+  <!-- Native Modal Confirmation Dialog -->
+  <dialog id="confirm-dialog" class="nb-dialog" closedby="any" aria-labelledby="confirm-title">
+    <h1 id="confirm-title">Tasdiqlash</h1>
+    <p id="confirm-message"></p>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" value="cancel" class="btn btn-outline" autofocus>Bekor qilish</button>
+      <button type="submit" value="confirm" class="btn btn-primary" id="confirm-ok-btn">Ha, davom etish</button>
+    </form>
+  </dialog>
+
+  <div id="live-status" class="visually-hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/nodirbek/nodirbek.js"></script>
+</body>
+</html>

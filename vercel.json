@@ -30,6 +30,18 @@
       ]
     },
     {
+      "source": "/nodirbek",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/nodirbek/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, must-revalidate" }
+      ]
+    },
+    {
       "source": "/manifest.webmanifest",
       "headers": [
         { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" },
@@ -54,6 +66,10 @@
     { "source": "/api/(.*)", "destination": "/api/$1" },
     { "source": "/admin", "destination": "/admin/index.html" },
     { "source": "/admin/(.*)", "destination": "/admin/index.html" },
-    { "source": "/((?!api/|admin|downloads/|.*\\.).*)", "destination": "/index.html" }
+    { "source": "/nodirbek", "destination": "/nodirbek/index.html" },
+    { "source": "/nodirbek/anatomiya", "destination": "/nodirbek/anatomiya/index.html" },
+    { "source": "/nodirbek/english", "destination": "/nodirbek/english/index.html" },
+    { "source": "/nodirbek/ingliz-tili", "destination": "/nodirbek/english/index.html" },
+    { "source": "/((?!api/|admin|nodirbek|downloads/|.*\\.).*)", "destination": "/index.html" }
   ]
 }
