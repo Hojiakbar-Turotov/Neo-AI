@@ -42,6 +42,18 @@
       ]
     },
     {
+      "source": "/jahongir",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/jahongir/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, must-revalidate" }
+      ]
+    },
+    {
       "source": "/manifest.webmanifest",
       "headers": [
         { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" },
@@ -70,6 +82,8 @@
     { "source": "/nodirbek/anatomiya", "destination": "/nodirbek/anatomiya/index.html" },
     { "source": "/nodirbek/english", "destination": "/nodirbek/english/index.html" },
     { "source": "/nodirbek/ingliz-tili", "destination": "/nodirbek/english/index.html" },
-    { "source": "/((?!api/|admin|nodirbek|downloads/|.*\\.).*)", "destination": "/index.html" }
+    { "source": "/jahongir", "destination": "/jahongir/index.html" },
+    { "source": "/jahongir/((?!.*\\.).*)", "destination": "/jahongir/index.html" },
+    { "source": "/((?!api/|admin|nodirbek|jahongir|downloads/|.*\\.).*)", "destination": "/index.html" }
   ]
 }

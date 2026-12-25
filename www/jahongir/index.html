@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Jahongir — Destination B1 &amp; B2 Test Platformasi</title>
+  <meta name="description" content="Destination B1 va Destination B2 lug'at kitoblaridan unit, modul va mavzular bo'yicha 20–50 ta interaktiv test yechish platformasi." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0d9488" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      const s = localStorage.getItem('jahongir_color_scheme');
+      if (s === 'light' || s === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/jahongir/jahongir.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Asosiy kontentga o'tish</a>
+
+  <header class="jh-header">
+    <div class="jh-header-inner">
+      <a href="/jahongir" class="jh-brand" id="brand-home">
+        <span class="jh-mark" aria-hidden="true">J</span>
+        <span class="jh-brand-text">
+          <strong>Jahongir Vocab</strong>
+          <small>Destination B1 &amp; B2</small>
+        </span>
+      </a>
+
+      <nav class="jh-header-actions" aria-label="Asosiy boshqaruv">
+        <button type="button" class="btn btn-outline btn-sm" id="btn-jump-history">
+          <span aria-hidden="true">📊</span>
+          <span class="btn-label">Natijalar</span>
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-jump-mistakes">
+          <span aria-hidden="true">🎯</span>
+          <span class="btn-label">Xatolar</span>
+          <span class="pill-count" id="header-mistake-count" hidden>0</span>
+        </button>
+        <button type="button" class="btn btn-icon" id="btn-theme-toggle" aria-label="Tungi yoki kunduzgi rejimni almashtirish">
+          <span class="theme-icon-moon" aria-hidden="true">🌙</span>
+          <span class="theme-icon-sun" aria-hidden="true">☀️</span>
+          <span class="visually-hidden theme-label-to-dark">Tungi rejimga o'tish</span>
+          <span class="visually-hidden theme-label-to-light">Kunduzgi rejimga o'tish</span>
+        </button>
+        <a href="/" class="btn btn-outline btn-sm">
+          <span aria-hidden="true">←</span>
+          <span class="btn-label">Neo AI</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="jh-main">
+    <!-- Loading / Error Banner -->
+    <section id="load-state" class="card load-card" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="load-state-text">Destination B1 &amp; B2 lug'at bazasi yuklanmoqda…</p>
+      <button type="button" class="btn btn-primary" id="btn-retry-load" hidden>Qayta yuklash</button>
+    </section>
+
+    <!-- HUB VIEW -->
+    <section id="hub-view" hidden>
+      <div class="hero-card">
+        <div class="hero-content">
+          <div class="hero-badges">
+            <span class="badge" id="hero-total-badge">3,647+ so'z va ibora</span>
+            <span class="badge">28 ta Unit (B1 + B2)</span>
+            <span class="badge">5 ta Modul</span>
+            <span class="badge">20–50 ta test</span>
+          </div>
+          <h1>Destination B1 &amp; B2 Interaktiv Lug'at Testlari</h1>
+          <p class="hero-desc">
+            Har bir unit, modul va mavzu bo'yicha alohida testlar yeching. Savollar va A/B/C/D variantlari
+            har urinishda yangidan aralashtiriladi, barcha natijalaringiz esa qurilmangizda saqlanadi.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-white btn-md" id="btn-quick-b1">
+              🟢 B1 aralash test
+            </button>
+            <button type="button" class="btn btn-glass btn-md" id="btn-quick-b2">
+              🔵 B2 aralash test
+            </button>
+            <button type="button" class="btn btn-glass btn-md" id="btn-quick-all">
+              🚀 B1 + B2 aralash
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Personal Saved Stats Strip -->
+      <section class="stats-strip" aria-label="Sizning shaxsiy natijalaringiz">
+        <div class="metric-card">
+          <span class="metric-icon" aria-hidden="true">📚</span>
+          <div>
+            <strong id="dash-total-words">0</strong>
+            <small>Jami lug'at bazasi</small>
+          </div>
+        </div>
+        <div class="metric-card">
+          <span class="metric-icon" aria-hidden="true">✅</span>
+          <div>
+            <strong id="dash-completed-tests">0</strong>
+            <small>Yechilgan testlar</small>
+          </div>
+        </div>
+        <div class="metric-card">
+          <span class="metric-icon" aria-hidden="true">📈</span>
+          <div>
+            <strong id="dash-avg-score">—</strong>
+            <small>O'rtacha natija</small>
+          </div>
+        </div>
+        <div class="metric-card">
+          <span class="metric-icon" aria-hidden="true">🏆</span>
+          <div>
+            <strong id="dash-mastered-units">0 / 28</strong>
+            <small>O'zlashtirilgan unit</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- Primary Tabs -->
+      <div class="tabs-shell">
+        <div class="tablist-scroll" role="tablist" aria-label="Test bo'limlari">
+          <button type="button" class="tab-btn" role="tab" id="tab-units" aria-selected="true" data-tab="units">
+            <span aria-hidden="true">📘</span> Unitlar bo'yicha
+          </button>
+          <button type="button" class="tab-btn" role="tab" id="tab-modules" aria-selected="false" data-tab="modules">
+            <span aria-hidden="true">🧩</span> Modullar bo'yicha
+          </button>
+          <button type="button" class="tab-btn" role="tab" id="tab-themes" aria-selected="false" data-tab="themes">
+            <span aria-hidden="true">🌍</span> Mavzular bo'yicha
+          </button>
+          <button type="button" class="tab-btn" role="tab" id="tab-custom" aria-selected="false" data-tab="custom">
+            <span aria-hidden="true">🎛️</span> Maxsus test &amp; Xatolar
+          </button>
+        </div>
+
+        <!-- TAB 1: UNITS -->
+        <div role="tabpanel" id="panel-units" aria-labelledby="tab-units" class="tab-panel">
+          <div class="panel-inner">
+            <div class="toolbar">
+              <div class="seg-group" role="group" aria-label="Kitob bo'yicha filtr">
+                <button type="button" class="seg-btn active" data-book-filter="all" aria-pressed="true">Barchasi (28)</button>
+                <button type="button" class="seg-btn seg-b1" data-book-filter="b1" aria-pressed="false">Destination B1 (14)</button>
+                <button type="button" class="seg-btn seg-b2" data-book-filter="b2" aria-pressed="false">Destination B2 (14)</button>
+              </div>
+              <label class="search-wrap">
+                <span class="visually-hidden">Unit yoki mavzu qidirish</span>
+                <input type="search" id="unit-search" placeholder="Unit yoki mavzu qidirish…" autocomplete="off" />
+              </label>
+            </div>
+            <div id="units-grid" class="units-grid"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: MODULES -->
+        <div role="tabpanel" id="panel-modules" aria-labelledby="tab-modules" class="tab-panel" hidden>
+          <div class="panel-inner">
+            <div class="toolbar">
+              <div class="seg-group" role="group" aria-label="Modul uchun kitob tanlash">
+                <button type="button" class="seg-btn active" data-mod-book="all" aria-pressed="true">B1 + B2</button>
+                <button type="button" class="seg-btn seg-b1" data-mod-book="b1" aria-pressed="false">Faqat B1</button>
+                <button type="button" class="seg-btn seg-b2" data-mod-book="b2" aria-pressed="false">Faqat B2</button>
+              </div>
+              <p class="toolbar-note">Har bir modul bo'yicha alohida 20–50 ta savolli test tuziladi</p>
+            </div>
+            <div id="modules-grid" class="cards-grid cols-2"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: THEMES -->
+        <div role="tabpanel" id="panel-themes" aria-labelledby="tab-themes" class="tab-panel" hidden>
+          <div class="panel-inner">
+            <div class="toolbar">
+              <p class="toolbar-note">
+                O'xshash mavzudagi <strong>Destination B1 va B2</strong> unitlari birlashtirilgan 7 ta mavzulashtirilgan klaster
+              </p>
+            </div>
+            <div id="themes-grid" class="cards-grid cols-2"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: CUSTOM & MISTAKES -->
+        <div role="tabpanel" id="panel-custom" aria-labelledby="tab-custom" class="tab-panel" hidden>
+          <div class="panel-inner custom-layout">
+            <!-- Mistake Bank Card -->
+            <div class="mistake-banner" id="mistake-bank-card">
+              <div class="mistake-banner-body">
+                <span class="badge badge-rose">Shaxsiy xatolar banki</span>
+                <h2>Xato qilingan so'zlarni takrorlash</h2>
+                <p id="mistake-bank-desc">
+                  Hozircha xatolar banki bo'sh. Test yechganingizda noto'g'ri javob berilgan so'zlar avtomatik ravishda shu yerga tushadi.
+                </p>
+              </div>
+              <div class="mistake-banner-actions">
+                <button type="button" class="btn btn-rose" id="btn-start-mistakes" disabled>
+                  🎯 Xatolardan test (0 ta)
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-clear-mistakes" hidden>
+                  Tozalash
+                </button>
+              </div>
+            </div>
+
+            <!-- Custom Builder -->
+            <div class="card custom-builder">
+              <div class="cb-head">
+                <div>
+                  <h2 class="card-title">Maxsus test tuzish</h2>
+                  <p class="cb-sub">Istalgan unit va modullarni belgilab, o'zingizga mos aralash test yarating.</p>
+                </div>
+                <span class="count-pill" id="custom-available-pill">0 ta so'z</span>
+              </div>
+
+              <div class="cb-section">
+                <div class="cb-label-row">
+                  <strong>1. Modullarni tanlang</strong>
+                  <div class="mini-actions">
+                    <button type="button" class="link-btn" id="btn-mod-all">Barchasi</button>
+                    <button type="button" class="link-btn" id="btn-mod-none">Tozalash</button>
+                  </div>
+                </div>
+                <div id="custom-modules-list" class="chip-check-grid"></div>
+              </div>
+
+              <div class="cb-section">
+                <div class="cb-label-row">
+                  <strong>2. Unitlarni tanlang</strong>
+                  <div class="mini-actions">
+                    <button type="button" class="link-btn" id="btn-unit-b1">Faqat B1</button>
+                    <button type="button" class="link-btn" id="btn-unit-b2">Faqat B2</button>
+                    <button type="button" class="link-btn" id="btn-unit-all">Barchasi</button>
+                    <button type="button" class="link-btn" id="btn-unit-none">Tozalash</button>
+                  </div>
+                </div>
+                <div class="custom-units-group">
+                  <div class="cu-heading"><span class="badge badge-b1">Destination B1</span></div>
+                  <div id="custom-units-b1" class="unit-check-grid"></div>
+                </div>
+                <div class="custom-units-group">
+                  <div class="cu-heading"><span class="badge badge-b2">Destination B2</span></div>
+                  <div id="custom-units-b2" class="unit-check-grid"></div>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-lg btn-full" id="btn-open-custom-setup" disabled>
+                ⚙️ Tanlangan so'zlardan test sozlash
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAVED HISTORY & PROGRESS -->
+      <section id="history-section" class="card history-card" aria-labelledby="history-heading">
+        <div class="history-head">
+          <div>
+            <h2 id="history-heading" class="card-title">Qurilmada saqlangan natijalar</h2>
+            <p class="section-sub">Barcha urinishlar, eng yuqori ballar va xatolar banki shu qurilmada saqlanadi.</p>
+          </div>
+          <div class="history-controls">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-export-data">⬇️ Zaxira (JSON)</button>
+            <label class="btn btn-outline btn-sm file-btn">
+              ⬆️ Yuklash
+              <input type="file" id="input-import-data" accept="application/json,.json" class="visually-hidden" />
+            </label>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-history" hidden>Tarixni tozalash</button>
+          </div>
+        </div>
+
+        <div id="history-summary" class="summary-stats" hidden></div>
+
+        <div id="mastery-overview" class="mastery-overview" hidden>
+          <div class="mastery-col">
+            <div class="mastery-col-head">
+              <span class="badge badge-b1">Destination B1</span>
+              <span id="mastery-b1-label">0 / 14 o'zlashtirilgan</span>
+            </div>
+            <div id="mastery-b1-bars" class="mastery-bars"></div>
+          </div>
+          <div class="mastery-col">
+            <div class="mastery-col-head">
+              <span class="badge badge-b2">Destination B2</span>
+              <span id="mastery-b2-label">0 / 14 o'zlashtirilgan</span>
+            </div>
+            <div id="mastery-b2-bars" class="mastery-bars"></div>
+          </div>
+        </div>
+
+        <div id="history-list" class="history-list">
+          <p class="empty-msg">Hali tugallangan testlar yo'q. Yuqoridagi unit, modul yoki mavzulardan birini tanlang!</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- SETUP VIEW -->
+    <section id="setup-view" hidden aria-label="Test sozlamalari">
+      <div class="setup-nav-row">
+        <button type="button" class="btn btn-outline btn-sm" id="btn-setup-back">← Orqaga</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-setup-study" hidden>📖 Lug'atni ko'rish</button>
+      </div>
+
+      <div class="card setup-hero" id="setup-hero">
+        <div class="hero-badges">
+          <span class="badge badge-soft" id="setup-scope-badge">Unit</span>
+          <span class="badge badge-teal" id="setup-word-count">0 ta so'z</span>
+        </div>
+        <h1 id="setup-title">Test sozlamalari</h1>
+        <p id="setup-subtitle" class="setup-desc"></p>
+      </div>
+
+      <form id="setup-form" class="card setup-card">
+        <!-- Optional module filter when single unit / theme / book -->
+        <fieldset class="jh-fieldset" id="setup-module-filter-wrap">
+          <legend>Modullarni filtrlash (ixtiyoriy)</legend>
+          <div id="setup-module-chips" class="chip-check-grid"></div>
+          <p class="field-hint" id="setup-pool-hint"></p>
+        </fieldset>
+
+        <!-- Question count 20-50 -->
+        <fieldset class="jh-fieldset">
+          <legend>1. Savollar soni (20–50)</legend>
+          <div class="count-header">
+            <label for="count-range" class="count-label">Tanlangan savollar soni:</label>
+            <output id="count-output" for="count-range" class="count-pill">30 ta savol</output>
+          </div>
+          <div class="preset-row" role="group" aria-label="Tezkor savollar soni">
+            <button type="button" class="preset-btn" data-count="20">20</button>
+            <button type="button" class="preset-btn" data-count="25">25</button>
+            <button type="button" class="preset-btn active" data-count="30" aria-pressed="true">30</button>
+            <button type="button" class="preset-btn" data-count="40">40</button>
+            <button type="button" class="preset-btn" data-count="50">50</button>
+          </div>
+          <div class="range-wrap">
+            <span class="range-bound" aria-hidden="true">20</span>
+            <input type="range" id="count-range" name="count" min="20" max="50" step="1" value="30" />
+            <span class="range-bound" aria-hidden="true">50</span>
+          </div>
+          <p class="field-note" id="count-cap-note" hidden></p>
+        </fieldset>
+
+        <!-- Question format -->
+        <fieldset class="jh-fieldset">
+          <legend>2. Savol turi</legend>
+          <div class="radio-grid cols-2">
+            <div class="radio-card">
+              <input type="radio" id="fmt-mixed" name="format" value="mixed" class="visually-hidden" checked />
+              <label for="fmt-mixed">
+                <span class="rc-icon" aria-hidden="true">🎲</span>
+                <span class="rc-body">
+                  <strong>Aralash (Tavsiya etiladi)</strong>
+                  <small>EN→UZ, UZ→EN va kontekst gap to'ldirish</small>
+                </span>
+                <span class="rc-check" aria-hidden="true">✓</span>
+              </label>
+            </div>
+
+            <div class="radio-card">
+              <input type="radio" id="fmt-en-uz" name="format" value="en-uz" class="visually-hidden" />
+              <label for="fmt-en-uz">
+                <span class="rc-icon" aria-hidden="true">🇬🇧</span>
+                <span class="rc-body">
+                  <strong>Inglizcha → O'zbekcha</strong>
+                  <small>Inglizcha so'zning to'g'ri tarjimasini toping</small>
+                </span>
+                <span class="rc-check" aria-hidden="true">✓</span>
+              </label>
+            </div>
+
+            <div class="radio-card">
+              <input type="radio" id="fmt-uz-en" name="format" value="uz-en" class="visually-hidden" />
+              <label for="fmt-uz-en">
+                <span class="rc-icon" aria-hidden="true">🇺🇿</span>
+                <span class="rc-body">
+                  <strong>O'zbekcha → Inglizcha</strong>
+                  <small>Tarjima asosida inglizcha so'z/iborani toping</small>
+                </span>
+                <span class="rc-check" aria-hidden="true">✓</span>
+              </label>
+            </div>
+
+            <div class="radio-card">
+              <input type="radio" id="fmt-context" name="format" value="context" class="visually-hidden" />
+              <label for="fmt-context">
+                <span class="rc-icon" aria-hidden="true">✍️</span>
+                <span class="rc-body">
+                  <strong>Kontekst (Gap to'ldirish)</strong>
+                  <small>Kitobdagi asl misol gapda tushib qolgan so'zni toping</small>
+                </span>
+                <span class="rc-check" aria-hidden="true">✓</span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Mode -->
+        <fieldset class="jh-fieldset">
+          <legend>3. Ishlash rejimi</legend>
+          <div class="radio-grid cols-2">
+            <div class="radio-card">
+              <input type="radio" id="mode-practice" name="mode" value="practice" class="visually-hidden" checked />
+              <label for="mode-practice">
+                <span class="rc-icon" aria-hidden="true">⚡</span>
+                <span class="rc-body">
+                  <strong>Mashq rejimi</strong>
+                  <small>Darhol to'g'ri/xato, misol gap va talaffuz ko'rsatiladi</small>
+                </span>
+                <span class="rc-check" aria-hidden="true">✓</span>
+              </label>
+            </div>
+
+            <div class="radio-card">
+              <input type="radio" id="mode-exam" name="mode" value="exam" class="visually-hidden" />
+              <label for="mode-exam">
+                <span class="rc-icon" aria-hidden="true">🎓</span>
+                <span class="rc-body">
+                  <strong>Imtihon rejimi</strong>
+                  <small>Javoblarni o'zgartirish mumkin, tahlil yakunda chiqadi</small>
+                </span>
+                <span class="rc-check" aria-hidden="true">✓</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="checkbox-row" id="auto-next-wrap">
+            <input type="checkbox" id="auto-next" name="autoNext" />
+            <label for="auto-next">Mashq rejimida to'g'ri javobdan so'ng avtomatik keyingi savolga o'tish</label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-full" id="btn-start-quiz">
+          🚀 Testni boshlash
+        </button>
+      </form>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="quiz-view" hidden aria-label="Faol test">
+      <div class="quiz-topbar card">
+        <div class="quiz-top-row">
+          <div class="quiz-meta-left">
+            <span id="quiz-scope-badge" class="badge badge-teal">Test</span>
+            <span id="quiz-counter" class="quiz-counter">Savol 1 / 30</span>
+          </div>
+          <div class="quiz-meta-right">
+            <span id="quiz-timer" class="timer-pill" aria-label="Sarflangan vaqt">00:00</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-map" aria-expanded="false" aria-controls="question-map">
+              🗺️ Xarita
+            </button>
+            <button type="button" class="btn btn-danger-soft btn-sm" id="btn-exit-quiz">Chiqish</button>
+          </div>
+        </div>
+
+        <div class="quiz-progress-wrap">
+          <progress id="quiz-progress" max="30" value="1" aria-label="Test jarayoni"></progress>
+          <div id="quiz-live-score" class="quiz-live-score"></div>
+        </div>
+
+        <div id="question-map" class="question-map" hidden>
+          <div class="map-legend">
+            <span><i class="dot dot-current"></i> Joriy</span>
+            <span><i class="dot dot-correct"></i> To'g'ri</span>
+            <span><i class="dot dot-wrong"></i> Xato</span>
+            <span><i class="dot dot-answered"></i> Belgilangan</span>
+          </div>
+          <div id="question-map-grid" class="map-grid" role="group" aria-label="Savol raqami bo'yicha o'tish"></div>
+        </div>
+      </div>
+
+      <article id="question-card" class="card question-card">
+        <div class="q-card-meta">
+          <div class="q-card-badges">
+            <span id="q-item-unit" class="badge badge-soft">Unit</span>
+            <span id="q-item-module" class="badge badge-soft">Module</span>
+            <span id="q-item-format" class="badge badge-amber">EN → UZ</span>
+          </div>
+          <div class="q-card-right">
+            <button type="button" class="btn btn-outline btn-sm btn-audio" id="btn-speak-question" hidden aria-label="Inglizcha talaffuzni tinglash">
+              🔊 Tinglash
+            </button>
+            <span class="kbd-hint">1–4 / A–D · ← →</span>
+          </div>
+        </div>
+
+        <p id="question-instruction" class="question-instruction"></p>
+        <h2 id="question-text" class="question-text" tabindex="-1"></h2>
+        <p id="question-subhint" class="question-subhint" hidden></p>
+
+        <div id="options-list" class="options-list" role="group" aria-label="Javob variantlari"></div>
+
+        <div id="instant-feedback" class="instant-feedback" role="status" aria-live="polite" hidden></div>
+      </article>
+
+      <div class="quiz-actions">
+        <button type="button" class="btn btn-outline" id="btn-prev">← Oldingi</button>
+        <button type="button" class="btn btn-emerald" id="btn-finish">✅ Yakunlash</button>
+        <button type="button" class="btn btn-primary" id="btn-next">Keyingi →</button>
+      </div>
+    </section>
+
+    <!-- RESULT VIEW -->
+    <section id="result-view" hidden aria-label="Test natijasi">
+      <div class="card result-hero">
+        <div id="result-grade-badge" class="grade-circle">0%</div>
+        <h2 id="result-title" class="result-title" tabindex="-1">Natija</h2>
+        <p id="result-subtitle" class="result-subtitle"></p>
+        <div id="result-mastery-banner" class="mastery-banner" hidden></div>
+
+        <div class="result-stats-grid">
+          <div class="stat-box stat-ok">
+            <strong id="res-correct">0</strong>
+            <span>To'g'ri</span>
+          </div>
+          <div class="stat-box stat-err">
+            <strong id="res-wrong">0</strong>
+            <span>Xato</span>
+          </div>
+          <div class="stat-box stat-skip">
+            <strong id="res-skipped">0</strong>
+            <span>Belgilanmagan</span>
+          </div>
+          <div class="stat-box stat-time">
+            <strong id="res-time">00:00</strong>
+            <span>Vaqt</span>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="btn-restart-fresh">🔄 Yangi aralash test</button>
+          <button type="button" class="btn btn-amber" id="btn-retry-wrong" hidden>❌ Xatolarni qayta ishlash</button>
+          <button type="button" class="btn btn-outline" id="btn-back-hub">🏠 Bosh sahifa</button>
+        </div>
+      </div>
+
+      <section class="card review-card" aria-labelledby="review-heading">
+        <div class="review-head">
+          <h3 id="review-heading" class="card-title">Javoblar tahlili</h3>
+          <div class="filter-row" role="group" aria-label="Javoblarni filtrlash">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Barchasi</button>
+            <button type="button" class="filter-btn" data-filter="wrong" aria-pressed="false">Xatolar</button>
+            <button type="button" class="filter-btn" data-filter="correct" aria-pressed="false">To'g'rilar</button>
+          </div>
+        </div>
+        <div id="review-list" class="review-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="jh-footer">
+    <p>Jahongir uchun maxsus tayyorlangan · Destination B1 &amp; B2 (Zoir Akramov tarjimalari) · <a href="/">Neo AI</a></p>
+  </footer>
+
+  <!-- Confirmation Dialog -->
+  <dialog id="confirm-dialog" class="jh-dialog" closedby="any" aria-labelledby="confirm-title">
+    <h1 id="confirm-title">Tasdiqlash</h1>
+    <p id="confirm-message"></p>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" value="cancel" class="btn btn-outline" autofocus>Bekor qilish</button>
+      <button type="submit" value="confirm" class="btn btn-primary" id="confirm-ok-btn">Ha, davom etish</button>
+    </form>
+  </dialog>
+
+  <!-- Unit Vocabulary Study Dialog -->
+  <dialog id="study-dialog" class="jh-dialog jh-dialog-wide" closedby="any" aria-labelledby="study-dialog-title">
+    <div class="study-head">
+      <div>
+        <span class="badge badge-soft" id="study-book-badge">B1</span>
+        <h1 id="study-dialog-title">Unit lug'ati</h1>
+        <p id="study-dialog-subtitle" class="study-sub"></p>
+      </div>
+      <form method="dialog">
+        <button type="submit" value="close" class="btn btn-outline btn-sm" autofocus aria-label="Oynani yopish">✕ Yopish</button>
+      </form>
+    </div>
+
+    <div class="study-toolbar">
+      <label class="search-wrap study-search-wrap">
+        <span class="visually-hidden">So'z qidirish</span>
+        <input type="search" id="study-search" placeholder="Inglizcha yoki o'zbekcha so'z qidirish…" autocomplete="off" />
+      </label>
+      <div id="study-module-filters" class="study-mod-pills"></div>
+    </div>
+
+    <div id="study-list" class="study-list"></div>
+
+    <div class="study-footer">
+      <span id="study-count-note" class="study-count-note"></span>
+      <button type="button" class="btn btn-primary" id="btn-study-start-test">🚀 Ushbu unitdan test boshlash</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="live-status" class="visually-hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/jahongir/jahongir.js"></script>
+</body>
+</html>

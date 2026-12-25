@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'neo-ai-shell-v3';
+const SHELL_CACHE = 'neo-ai-shell-v4';
 const PACK_PREFIX = 'neo-ai-pack-';
 
 const SHELL_ASSETS = [
@@ -46,12 +46,14 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for JSON catalogs and /nodirbek tests so fresh updates arrive online, cached offline
+  // Network-first for JSON catalogs, /nodirbek, and /jahongir tests so fresh updates arrive online, cached offline
   if (
     url.pathname.endsWith('/catalog.json') ||
     url.pathname.endsWith('/videos_catalog.json') ||
     url.pathname === '/nodirbek' ||
-    url.pathname.startsWith('/nodirbek/')
+    url.pathname.startsWith('/nodirbek/') ||
+    url.pathname === '/jahongir' ||
+    url.pathname.startsWith('/jahongir/')
   ) {
     event.respondWith(
       fetch(event.request)
