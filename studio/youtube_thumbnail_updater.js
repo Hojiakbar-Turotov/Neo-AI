@@ -53,8 +53,9 @@ try {
 function parseVideoCourseAndLesson(title) {
   const t = String(title || '').replace(/İ/g, 'i').toLowerCase();
 
-  // O'quv kursiga tegishli bo'lmagan video va efirlarni chetlab o'tish (kvotani tejash)
-  if (t.includes('generals') || t.includes('command & conquer') || t.includes('dota') || t.includes('cs:go') ||
+  // O'quv kursiga tegishli bo'lmagan video, efir va vertikal #Shorts larni chetlab o'tish (kvotani tejash va 16:9 muqova bosmaslik)
+  if (t.includes('#short') || /\bshorts?\b/.test(t) ||
+      t.includes('generals') || t.includes('command & conquer') || t.includes('dota') || t.includes('cs:go') ||
       t.includes('chess') || t.includes('sortpuz') || t.includes('fizika') || t.includes('ct scan') ||
       t.includes('jizzax davlat') || t.includes('eshittirishi') || t.includes('chertov') || t.includes('kinematika') ||
       t.includes('jonli efir') || t.includes('efirda') || t.includes('deleted') || t.includes('ta’lim va taraqqiyot') ||

@@ -120,7 +120,8 @@ const RESERVE_LANGUAGES_13 = [
   { id: 'tatar', name: 'Tatar tili', flag: '🇷🇺', native: 'Татар теле', cat: 'turkic', total: 200, status: 'stage_2_custom_tts', targetVoiceLang: 'tt-RU', note: '1 oydan so\'ng maxsus neyron TTS modeli ishlab chiqiladi' },
   { id: 'bashkir', name: 'Boshqird tili', flag: '🇷🇺', native: 'Башҡорт теле', cat: 'turkic', total: 200, status: 'stage_2_custom_tts', targetVoiceLang: 'ba-RU', note: '1 oydan so\'ng maxsus neyron TTS modeli ishlab chiqiladi' },
   { id: 'uyghur', name: 'Uyg\'ur tili', flag: '🇨🇳', native: 'ئۇيغۇرچە', cat: 'turkic', total: 200, status: 'stage_2_custom_tts', targetVoiceLang: 'ug-CN', note: '1 oydan so\'ng maxsus neyron TTS modeli ishlab chiqiladi' },
-  { id: 'belarusian', name: 'Belarus tili', flag: '🇧🇾', native: 'Беларуская', cat: 'europe', total: 200, status: 'stage_2_custom_tts', targetVoiceLang: 'be-BY', note: '1 oydan so\'ng maxsus neyron TTS modeli ishlab chiqiladi' }
+  { id: 'belarusian', name: 'Belarus tili', flag: '🇧🇾', native: 'Беларуская', cat: 'europe', total: 200, status: 'stage_2_custom_tts', targetVoiceLang: 'be-BY', note: '1 oydan so\'ng maxsus neyron TTS modeli ishlab chiqiladi' },
+  { id: 'punjabi', name: 'Panjob tili', flag: '🇮🇳', native: 'ਪੰਜਾਬੀ', cat: 'asia', total: 200, status: 'stage_2_custom_tts', targetVoiceLang: 'pa-IN', note: 'Urdu ovozi Gurmuhi alifbosini o\'qiy olmagani uchun maxsus TTS kutilmoqda' }
 ];
 
 const VERIFIED_FALLBACK_VOICES = {

@@ -18,7 +18,8 @@ const QUARANTINE_FOLDER_NAMES = new Set([
 ]);
 const QUARANTINE_CUTOFF_MS = Date.parse('2026-12-07T04:58:00.000Z');
 const STUDIO_PRO_CUTOFF_MS = Date.parse('2026-12-13T18:00:00.000Z');
-const RUSSIAN_STUDIO_PRO_CUTOFF_MS = Date.parse('2026-12-15T14:30:00.000Z');
+const NON_ENGLISH_V3_FIX_MS = Date.parse('2026-12-25T03:00:00.000Z');
+const RUSSIAN_STUDIO_PRO_CUTOFF_MS = Date.parse('2026-12-25T03:00:00.000Z');
 
 function isLegacyPreStudioProRussianVideo(fileName, isoOrMsTime) {
   if (!fileName || !isoOrMsTime) return false;
@@ -60,7 +61,8 @@ function isLegacyPreStudioProPolyglotVideo(fileName, isoOrMsTime) {
   if (course === 'turkish' || course === 'russian' || lessonNum < 1) return false;
   const ts = typeof isoOrMsTime === 'number' ? isoOrMsTime : Date.parse(String(isoOrMsTime));
   if (!Number.isFinite(ts) || ts <= 0) return false;
-  return ts < STUDIO_PRO_CUTOFF_MS;
+  if (course === 'english') return ts < STUDIO_PRO_CUTOFF_MS;
+  return ts < NON_ENGLISH_V3_FIX_MS;
 }
 
 const PRIORITY_COURSE_FOLDERS = {

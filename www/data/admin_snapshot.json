@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T13:16:37.081Z",
+  "generatedAt": "2026-12-26T05:03:00.000Z",
   "source": "live_master_snapshot",
   "mobileApp": {
     "version": "6.4.0",
@@ -15,7 +15,7 @@
     "channelName": "@hojiakbarturatov",
     "subscribers": 245,
     "totalViews": 16123,
-    "totalVideos": 283,
+    "totalVideos": 296,
     "analytics365": {
       "views": 26536,
       "watchHours": 354.25,
@@ -32,10 +32,73 @@
   "shorts": {
     "dailyLimit": 3,
     "minSpacingHours": 3,
-    "uploadedToday": 1,
-    "nextSlotAt": "2026-12-22T14:49:13.094Z",
-    "totalPublishedShorts": 1,
+    "uploadedToday": 2,
+    "nextSlotAt": "2026-12-26T06:41:21.845Z",
+    "totalPublishedShorts": 8,
     "recentShorts": [
+      {
+        "lessonId": "polyglot-arabic-lesson-006",
+        "course": "arabic",
+        "lessonNumber": 6,
+        "shortVideoId": "KJpb0j5IxH0",
+        "mainVideoId": "sSg6vhpk09o",
+        "pickMode": "recent",
+        "uploadedAt": "2026-12-26T03:41:21.844Z"
+      },
+      {
+        "lessonId": "polyglot-arabic-lesson-007",
+        "course": "arabic",
+        "lessonNumber": 7,
+        "shortVideoId": "qbS6FrQQqjM",
+        "mainVideoId": "2AbuyAReCCU",
+        "pickMode": "recent",
+        "uploadedAt": "2026-12-26T00:22:16.103Z"
+      },
+      {
+        "lessonId": "rus-lesson-57",
+        "course": "russian",
+        "lessonNumber": 57,
+        "shortVideoId": "FeH4TmaFFkA",
+        "mainVideoId": "3Ej3lfpzmLw",
+        "pickMode": "archive",
+        "uploadedAt": "2026-12-25T09:41:59.182Z"
+      },
+      {
+        "lessonId": "polyglot-english-lesson-018",
+        "course": "english",
+        "lessonNumber": 18,
+        "shortVideoId": "vSsdMT6VapY",
+        "mainVideoId": "EVpL1B8MORE",
+        "pickMode": "recent",
+        "uploadedAt": "2026-12-25T06:25:58.286Z"
+      },
+      {
+        "lessonId": "polyglot-english-lesson-017",
+        "course": "english",
+        "lessonNumber": 17,
+        "shortVideoId": "t1o_BgGsgZE",
+        "mainVideoId": "N0yIs9YWwfs",
+        "pickMode": "recent",
+        "uploadedAt": "2026-12-24T16:11:22.725Z"
+      },
+      {
+        "lessonId": "polyglot-english-lesson-016",
+        "course": "english",
+        "lessonNumber": 16,
+        "shortVideoId": "gu8c7E_Kfb8",
+        "mainVideoId": "a5uuGdZNlIo",
+        "pickMode": "recent",
+        "uploadedAt": "2026-12-24T12:56:14.730Z"
+      },
+      {
+        "lessonId": "polyglot-english-lesson-014",
+        "course": "english",
+        "lessonNumber": 14,
+        "shortVideoId": "d2BJB5sEqVI",
+        "mainVideoId": "yRD_bUQM3Zo",
+        "pickMode": "recent",
+        "uploadedAt": "2026-12-23T02:12:14.917Z"
+      },
       {
         "lessonId": "polyglot-english-lesson-013",
         "course": "english",
@@ -48,28 +111,28 @@
     ]
   },
   "watchdog": {
-    "verifiedCount": 26,
+    "verifiedCount": 41,
     "requeuedCount": 2,
     "pendingCount": 0,
     "failedPermanentCount": 0
   },
   "gdrive": {
     "account": "uchinchiakountim@gmail.com",
-    "connected": false,
+    "connected": true,
     "usedText": "444.5 GB / 5 TB",
     "percent": 9,
     "backedUpCount": 15965
   },
   "tokens": {
     "youtube": {
-      "expiresAt": "2026-12-29T12:24:25.135Z",
-      "daysLeft": 7,
-      "updatedBy": "mobile_yt_refresh"
+      "expiresAt": "2026-12-29T11:26:46.361Z",
+      "daysLeft": 3.3,
+      "updatedBy": "master_refresh"
     },
     "gdrive": {
-      "expiresAt": "2026-12-29T11:29:16.039Z",
-      "daysLeft": 6.9,
-      "updatedBy": "MASTER_STUDIO_PRO"
+      "expiresAt": "2026-12-29T12:26:21.636Z",
+      "daysLeft": 3.3,
+      "updatedBy": "mobile_drive_refresh"
     }
   },
   "schedules": {
@@ -80,15 +143,79 @@
     },
     "russian": {
       "total": 200,
-      "published": 84,
-      "scheduled": 116
+      "published": 89,
+      "scheduled": 111
     },
     "polyglot": {
       "total": 1207,
-      "published": 99,
-      "scheduled": 1108
+      "published": 107,
+      "scheduled": 1100
     },
     "recentPublished": [
+      {
+        "lessonId": "polyglot-english-lesson-019",
+        "course": "english",
+        "lessonNumber": 19,
+        "title": "Ingliz tili 0 dan (A1) | 19-Dars: Shahar Binolari va Jamoat Joylari",
+        "videoId": "Y0JA4OYN8Ic",
+        "publishedAt": "2026-12-26T04:40:41.770Z"
+      },
+      {
+        "lessonId": "polyglot-arabic-lesson-007",
+        "course": "arabic",
+        "lessonNumber": 7,
+        "title": "Arab tili 0 dan (A1) | 7-Dars: Kasb-Hunar va Ish Joyi",
+        "videoId": "2AbuyAReCCU",
+        "publishedAt": "2026-12-25T13:15:53.568Z"
+      },
+      {
+        "lessonId": "polyglot-english-lesson-018",
+        "course": "english",
+        "lessonNumber": 18,
+        "title": "Ingliz tili 0 dan (A1) | 18-Dars: Do'konda Xarid, Narxlar va To'lov",
+        "videoId": "EVpL1B8MORE",
+        "publishedAt": "2026-12-25T04:32:54.347Z"
+      },
+      {
+        "lessonId": "polyglot-english-lesson-017",
+        "course": "english",
+        "lessonNumber": 17,
+        "title": "Ingliz tili 0 dan (A1) | 17-Dars: Kiyim-Kechak va Mavsumiy Liboslar",
+        "videoId": "N0yIs9YWwfs",
+        "publishedAt": "2026-12-24T13:02:31.591Z"
+      },
+      {
+        "lessonId": "polyglot-english-lesson-016",
+        "course": "english",
+        "lessonNumber": 16,
+        "title": "Ingliz tili 0 dan (A1) | 16-Dars: Ichimliklar va Kafeda Buyurtma Berish",
+        "videoId": "a5uuGdZNlIo",
+        "publishedAt": "2026-12-24T12:53:17.482Z"
+      },
+      {
+        "lessonId": "polyglot-arabic-lesson-006",
+        "course": "arabic",
+        "lessonNumber": 6,
+        "title": "Arab tili 0 dan (A1) | 6-Dars: Oila A'zolari va Qarindoshlik",
+        "videoId": "sSg6vhpk09o",
+        "publishedAt": "2026-12-24T12:53:17.332Z"
+      },
+      {
+        "lessonId": "polyglot-english-lesson-015",
+        "course": "english",
+        "lessonNumber": 15,
+        "title": "Ingliz tili 0 dan (A1) | 15-Dars: Mevalar, Sabzavotlar va Bozor Xaridi",
+        "videoId": "dvrRzvFPS4A",
+        "publishedAt": "2026-12-24T12:53:17.269Z"
+      },
+      {
+        "lessonId": "polyglot-english-lesson-014",
+        "course": "english",
+        "lessonNumber": 14,
+        "title": "Ingliz tili 0 dan (A1) | 14-Dars: Oziq-Ovqat Mahsulotlari va Nonushta",
+        "videoId": "yRD_bUQM3Zo",
+        "publishedAt": "2026-12-22T13:22:19.195Z"
+      },
       {
         "lessonId": "polyglot-english-lesson-013",
         "course": "english",
@@ -184,78 +311,70 @@
         "title": "Ingliz tili 0 dan (A1) | 7-Dars: Kasb-Hunar va Ish Joyi",
         "videoId": "yo9wi3ULCSc",
         "publishedAt": "2026-12-19T04:57:47.760Z"
-      },
-      {
-        "lessonId": "polyglot-english-lesson-006",
-        "course": "english",
-        "lessonNumber": 6,
-        "title": "Ingliz tili 0 dan (A1) | 6-Dars: Oila A'zolari va Qarindoshlik",
-        "videoId": "uCzMoxKEu7E",
-        "publishedAt": "2026-12-19T04:34:34.277Z"
-      },
-      {
-        "lessonId": "polyglot-polish-lesson-001",
-        "course": "polish",
-        "lessonNumber": 1,
-        "title": "Polyak tili 0 dan (A1) | 1-Dars: Alifbo, Tovushlar va Ilk Salomlashish",
-        "videoId": "wYahuJa_HRQ",
-        "publishedAt": "2026-12-16T15:37:36.209Z"
-      },
-      {
-        "lessonId": "polyglot-arabic-lesson-002",
-        "course": "arabic",
-        "lessonNumber": 2,
-        "title": "Arab tili 0 dan (A1) | 2-Dars: Tanishuv: Ism, Mamlakat va Millat",
-        "videoId": "a5OIQzFrulU",
-        "publishedAt": "2026-12-16T13:06:26.999Z"
-      },
-      {
-        "lessonId": "polyglot-chinese-lesson-004",
-        "course": "chinese",
-        "lessonNumber": 4,
-        "title": "Xitoy tili 0 dan (A1) | 4-Dars: Sonlar 1 dan 10 gacha va Miqdor",
-        "videoId": "miiYc2ujAG0",
-        "publishedAt": "2026-12-16T07:09:52.258Z"
-      },
-      {
-        "lessonId": "polyglot-english-lesson-005",
-        "course": "english",
-        "lessonNumber": 5,
-        "title": "Ingliz tili 0 dan (A1) | 5-Dars: Sonlar 11 dan 100 gacha va Yoshni Aytish",
-        "videoId": "SO4nmL_2bek",
-        "publishedAt": "2026-12-16T04:35:59.390Z"
-      },
-      {
-        "lessonId": "polyglot-english-lesson-004",
-        "course": "english",
-        "lessonNumber": 4,
-        "title": "Ingliz tili 0 dan (A1) | 4-Dars: Sonlar 1 dan 10 gacha va Miqdor",
-        "videoId": "ZYs4nz7QtAo",
-        "publishedAt": "2026-12-15T17:01:38.767Z"
-      },
-      {
-        "lessonId": "polyglot-chinese-lesson-003",
-        "course": "chinese",
-        "lessonNumber": 3,
-        "title": "Xitoy tili 0 dan (A1) | 3-Dars: Kishilik Olmoshlari va \"Bo'lmoq\" Bog'lamasi",
-        "videoId": "H0pkXke2cnM",
-        "publishedAt": "2026-12-15T16:39:46.039Z"
-      },
-      {
-        "lessonId": "polyglot-english-lesson-003",
-        "course": "english",
-        "lessonNumber": 3,
-        "title": "Ingliz tili 0 dan (A1) | 3-Dars: Kishilik Olmoshlari va \"Bo'lmoq\" Bog'lamasi",
-        "videoId": "fTnIK0enrvw",
-        "publishedAt": "2026-12-15T16:16:24.187Z"
       }
     ]
   },
   "telegram": {
     "channelUsername": "all_lessons_for_you",
     "botUsername": "alllessons_bot",
-    "totalPosted": 138,
+    "totalPosted": 147,
     "recentPosts": [
+      {
+        "lessonId": "polyglot-english-lesson-019",
+        "videoId": "Y0JA4OYN8Ic",
+        "messageId": 180,
+        "postedBy": "master",
+        "postedAt": "2026-12-26T04:40:45.697Z"
+      },
+      {
+        "lessonId": "polyglot-english-lesson-018",
+        "videoId": "EVpL1B8MORE",
+        "messageId": 176,
+        "postedBy": "master",
+        "postedAt": "2026-12-25T04:33:20.494Z"
+      },
+      {
+        "lessonId": "rus-lesson-78",
+        "videoId": "KDpfuuFLH6U",
+        "messageId": 175,
+        "postedBy": "master",
+        "postedAt": "2026-12-25T03:06:29.241Z"
+      },
+      {
+        "lessonId": "rus-lesson-88",
+        "videoId": "9M_n4Mem5LM",
+        "messageId": 174,
+        "postedBy": "master",
+        "postedAt": "2026-12-25T02:03:04.712Z"
+      },
+      {
+        "lessonId": "polyglot-english-lesson-017",
+        "videoId": "N0yIs9YWwfs",
+        "messageId": 173,
+        "postedBy": "master",
+        "postedAt": "2026-12-24T13:02:36.700Z"
+      },
+      {
+        "lessonId": "polyglot-english-lesson-015",
+        "videoId": "dvrRzvFPS4A",
+        "messageId": 172,
+        "postedBy": "master",
+        "postedAt": "2026-12-24T12:53:52.473Z"
+      },
+      {
+        "lessonId": "rus-lesson-85",
+        "videoId": "S7g6LpEasCs",
+        "messageId": "166",
+        "postedBy": "mobile",
+        "postedAt": "2026-12-23T02:08:28.533Z"
+      },
+      {
+        "lessonId": "polyglot-english-lesson-014",
+        "videoId": "yRD_bUQM3Zo",
+        "messageId": 165,
+        "postedBy": "master",
+        "postedAt": "2026-12-22T13:22:28.789Z"
+      },
       {
         "lessonId": "polyglot-english-lesson-013",
         "videoId": "ujuHdyMgcPk",
@@ -304,62 +423,6 @@
         "messageId": 150,
         "postedBy": "master",
         "postedAt": "2026-12-20T02:08:41.384Z"
-      },
-      {
-        "lessonId": "rus-lesson-79",
-        "videoId": "2MDJmxbPgb4",
-        "messageId": "149",
-        "postedBy": "mobile",
-        "postedAt": "2026-12-19T05:50:21.888Z"
-      },
-      {
-        "lessonId": "polyglot-arabic-lesson-003",
-        "videoId": "yEwN4FXuDCo",
-        "messageId": "148",
-        "postedBy": "mobile",
-        "postedAt": "2026-12-19T05:25:21.406Z"
-      },
-      {
-        "lessonId": "polyglot-english-lesson-008",
-        "videoId": "fkCgERsqe9E",
-        "messageId": 147,
-        "postedBy": "master",
-        "postedAt": "2026-12-19T05:20:07.740Z"
-      },
-      {
-        "lessonId": "polyglot-english-lesson-007",
-        "videoId": "yo9wi3ULCSc",
-        "messageId": "146",
-        "postedBy": "mobile",
-        "postedAt": "2026-12-19T04:57:47.975Z"
-      },
-      {
-        "lessonId": "rus-lesson-78",
-        "videoId": "k_Zy-qkTeXE",
-        "messageId": 145,
-        "postedBy": "master",
-        "postedAt": "2026-12-19T04:55:47.754Z"
-      },
-      {
-        "lessonId": "polyglot-english-lesson-006",
-        "videoId": "uCzMoxKEu7E",
-        "messageId": "144",
-        "postedBy": "mobile",
-        "postedAt": "2026-12-19T04:34:34.352Z"
-      },
-      {
-        "lessonId": "rus-lesson-77",
-        "videoId": "fk7zfM6t9LA",
-        "messageId": 143,
-        "postedBy": "master",
-        "postedAt": "2026-12-19T04:18:38.630Z"
-      },
-      {
-        "lessonId": "rus-lesson-76",
-        "videoId": "ZuJF_3fP8J0",
-        "messageId": 142,
-        "postedBy": "master",
-        "postedAt": "2026-12-17T02:04:40.216Z"
       }
     ],
     "donateLinks": {
@@ -383,7 +446,7 @@
         "status": "OFFLINE",
         "course": "-",
         "completedCount": 43,
-        "lastSeen": "2026-12-22T13:01:31.794Z"
+        "lastSeen": "2026-12-23T02:37:41.013Z"
       },
       {
         "nodeId": "node_pc1",
@@ -399,7 +462,7 @@
         "status": "OFFLINE",
         "course": "-",
         "completedCount": 10,
-        "lastSeen": ""
+        "lastSeen": "2026-12-25T14:41:53.638Z"
       },
       {
         "nodeId": "node_desktop_ao0hmgr",
@@ -407,7 +470,7 @@
         "status": "OFFLINE",
         "course": "-",
         "completedCount": 323,
-        "lastSeen": ""
+        "lastSeen": "2026-12-25T14:12:19.290Z"
       },
       {
         "nodeId": "node_uzinfocom",
@@ -420,216 +483,13 @@
       {
         "nodeId": "node_philips",
         "nodeName": "PHILIPS",
-        "status": "OFFLINE",
+        "status": "IDLE",
         "course": "-",
-        "completedCount": 113,
-        "lastSeen": "2026-12-20T07:22:32.153Z"
+        "completedCount": 125,
+        "lastSeen": "2026-12-26T05:01:38.572Z"
       }
     ],
     "recentEvents": [
-      {
-        "timestamp": "2026-12-16T07:56:50.728Z",
-        "timeStr": "12:56:50",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "  🖼️ Slayd [11/13] (culture) yaratilmoqda..."
-      },
-      {
-        "timestamp": "2026-12-16T07:57:50.678Z",
-        "timeStr": "12:57:50",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "  🖼️ Slayd [12/13] (quiz) yaratilmoqda..."
-      },
-      {
-        "timestamp": "2026-12-16T08:02:19.951Z",
-        "timeStr": "13:02:19",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "  🖼️ Slayd [13/13] (summary) yaratilmoqda..."
-      },
-      {
-        "timestamp": "2026-12-16T08:03:34.381Z",
-        "timeStr": "13:03:34",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "  🛡️ Sifat tekshiruvi (AI Quality Inspector)..."
-      },
-      {
-        "timestamp": "2026-12-16T08:04:29.199Z",
-        "timeStr": "13:04:29",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "  ✨ Sifat 100% tasdiqlandi: Studio Pro 1080p 24fps va Loudnorm Ovoz!"
-      },
-      {
-        "timestamp": "2026-12-16T08:04:29.220Z",
-        "timeStr": "13:04:29",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "  ☁️ To'g'ridan-to'g'ri 5TB Google Drive ga tartibli papkaga yuklanmoqda..."
-      },
-      {
-        "timestamp": "2026-12-16T08:10:06.066Z",
-        "timeStr": "13:10:06",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "milestone",
-        "message": "🎉 MUVAFFAQIYAT! 🇬🇧 Ingliz tili 52-Dars Google Drive (03_Ingliz_tili) ga mustaqil joylandi! (2269s)"
-      },
-      {
-        "timestamp": "2026-12-16T08:10:06.774Z",
-        "timeStr": "13:10:06",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "[OK] Master server bilan bog'lanildi: http://127.0.0.1:3000"
-      },
-      {
-        "timestamp": "2026-12-16T08:10:32.390Z",
-        "timeStr": "13:10:32",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "🎬 VAZIFA BOSHLANDI: 🇬🇧 Ingliz tili 53-Dars"
-      },
-      {
-        "timestamp": "2026-12-16T08:10:33.052Z",
-        "timeStr": "13:10:33",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "  🎨 Och rangli madaniy muqova tayyorlanmoqda..."
-      },
-      {
-        "timestamp": "2026-12-16T08:10:36.806Z",
-        "timeStr": "13:10:36",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "  🎞️ Studio Pro v3 render va yakuniy video birlashtirilmoqda..."
-      },
-      {
-        "timestamp": "2026-12-16T08:10:36.910Z",
-        "timeStr": "13:10:36",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "  🖼️ Slayd [1/13] (intro) yaratilmoqda..."
-      },
-      {
-        "timestamp": "2026-12-16T08:12:01.900Z",
-        "timeStr": "13:12:01",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "  🖼️ Slayd [2/13] (phonetics) yaratilmoqda..."
-      },
-      {
-        "timestamp": "2026-12-16T08:13:02.229Z",
-        "timeStr": "13:13:02",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "  🖼️ Slayd [3/13] (vocab) yaratilmoqda..."
-      },
-      {
-        "timestamp": "2026-12-16T08:16:00.477Z",
-        "timeStr": "13:16:00",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "  🖼️ Slayd [4/13] (vocab) yaratilmoqda..."
-      },
-      {
-        "timestamp": "2026-12-16T08:18:28.267Z",
-        "timeStr": "13:18:28",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "  🖼️ Slayd [5/13] (grammar) yaratilmoqda..."
-      },
-      {
-        "timestamp": "2026-12-16T08:21:04.025Z",
-        "timeStr": "13:21:04",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "  🖼️ Slayd [6/13] (mistakes) yaratilmoqda..."
-      },
-      {
-        "timestamp": "2026-12-16T08:24:02.586Z",
-        "timeStr": "13:24:02",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "  🖼️ Slayd [7/13] (dialogue) yaratilmoqda..."
-      },
-      {
-        "timestamp": "2026-12-16T08:28:47.745Z",
-        "timeStr": "13:28:47",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "  🖼️ Slayd [8/13] (vocab) yaratilmoqda..."
-      },
-      {
-        "timestamp": "2026-12-16T08:32:28.089Z",
-        "timeStr": "13:32:28",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "  🖼️ Slayd [9/13] (reading) yaratilmoqda..."
-      },
-      {
-        "timestamp": "2026-12-16T08:35:14.089Z",
-        "timeStr": "13:35:14",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "  🖼️ Slayd [10/13] (speaking_drill) yaratilmoqda..."
-      },
-      {
-        "timestamp": "2026-12-16T08:39:54.206Z",
-        "timeStr": "13:39:54",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "  🖼️ Slayd [11/13] (culture) yaratilmoqda..."
-      },
-      {
-        "timestamp": "2026-12-16T08:40:59.183Z",
-        "timeStr": "13:40:59",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "  🖼️ Slayd [12/13] (quiz) yaratilmoqda..."
-      },
-      {
-        "timestamp": "2026-12-16T08:45:32.723Z",
-        "timeStr": "13:45:32",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "  🖼️ Slayd [13/13] (summary) yaratilmoqda..."
-      },
-      {
-        "timestamp": "2026-12-16T08:47:01.794Z",
-        "timeStr": "13:47:01",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "  🛡️ Sifat tekshiruvi (AI Quality Inspector)..."
-      },
-      {
-        "timestamp": "2026-12-16T08:48:16.756Z",
-        "timeStr": "13:48:16",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "  ✨ Sifat 100% tasdiqlandi: Studio Pro 1080p 24fps va Loudnorm Ovoz!"
-      },
-      {
-        "timestamp": "2026-12-16T08:48:16.800Z",
-        "timeStr": "13:48:16",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "  ☁️ To'g'ridan-to'g'ri 5TB Google Drive ga tartibli papkaga yuklanmoqda..."
-      },
-      {
-        "timestamp": "2026-12-16T08:52:40.418Z",
-        "timeStr": "13:52:40",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "milestone",
-        "message": "🎉 MUVAFFAQIYAT! 🇬🇧 Ingliz tili 53-Dars Google Drive (03_Ingliz_tili) ga mustaqil joylandi! (2528s)"
-      },
-      {
-        "timestamp": "2026-12-16T08:52:40.676Z",
-        "timeStr": "13:52:40",
-        "nodeName": "MASTER_STUDIO_PRO",
-        "stage": "info",
-        "message": "[OK] Master server bilan bog'lanildi: http://127.0.0.1:3000"
-      },
       {
         "timestamp": "2026-12-16T08:53:08.442Z",
         "timeStr": "13:53:08",
@@ -706,6 +566,209 @@
         "nodeName": "MASTER_STUDIO_PRO",
         "stage": "info",
         "message": "  🖼️ Slayd [8/13] (vocab) yaratilmoqda..."
+      },
+      {
+        "timestamp": "2026-12-16T09:11:38.916Z",
+        "timeStr": "14:11:38",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  🖼️ Slayd [9/13] (reading) yaratilmoqda..."
+      },
+      {
+        "timestamp": "2026-12-16T09:14:00.330Z",
+        "timeStr": "14:14:00",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  🖼️ Slayd [10/13] (speaking_drill) yaratilmoqda..."
+      },
+      {
+        "timestamp": "2026-12-16T09:17:13.586Z",
+        "timeStr": "14:17:13",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  🖼️ Slayd [11/13] (culture) yaratilmoqda..."
+      },
+      {
+        "timestamp": "2026-12-16T09:18:20.510Z",
+        "timeStr": "14:18:20",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  🖼️ Slayd [12/13] (quiz) yaratilmoqda..."
+      },
+      {
+        "timestamp": "2026-12-16T09:22:51.912Z",
+        "timeStr": "14:22:51",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  🖼️ Slayd [13/13] (summary) yaratilmoqda..."
+      },
+      {
+        "timestamp": "2026-12-16T09:23:57.466Z",
+        "timeStr": "14:23:57",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  🛡️ Sifat tekshiruvi (AI Quality Inspector)..."
+      },
+      {
+        "timestamp": "2026-12-16T09:25:15.045Z",
+        "timeStr": "14:25:15",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  ✨ Sifat 100% tasdiqlandi: Studio Pro 1080p 24fps va Loudnorm Ovoz!"
+      },
+      {
+        "timestamp": "2026-12-16T09:25:15.133Z",
+        "timeStr": "14:25:15",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  ☁️ To'g'ridan-to'g'ri 5TB Google Drive ga tartibli papkaga yuklanmoqda..."
+      },
+      {
+        "timestamp": "2026-12-16T09:30:19.917Z",
+        "timeStr": "14:30:19",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "milestone",
+        "message": "🎉 MUVAFFAQIYAT! 🇬🇧 Ingliz tili 54-Dars Google Drive (03_Ingliz_tili) ga mustaqil joylandi! (2231s)"
+      },
+      {
+        "timestamp": "2026-12-16T09:30:20.280Z",
+        "timeStr": "14:30:20",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "[OK] Master server bilan bog'lanildi: http://127.0.0.1:3000"
+      },
+      {
+        "timestamp": "2026-12-16T09:30:41.725Z",
+        "timeStr": "14:30:41",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "🎬 VAZIFA BOSHLANDI: 🇬🇧 Ingliz tili 55-Dars"
+      },
+      {
+        "timestamp": "2026-12-16T09:30:42.288Z",
+        "timeStr": "14:30:42",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  🎨 Och rangli madaniy muqova tayyorlanmoqda..."
+      },
+      {
+        "timestamp": "2026-12-16T09:30:44.092Z",
+        "timeStr": "14:30:44",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  🎞️ Studio Pro v3 render va yakuniy video birlashtirilmoqda..."
+      },
+      {
+        "timestamp": "2026-12-16T09:30:44.120Z",
+        "timeStr": "14:30:44",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  🖼️ Slayd [1/13] (intro) yaratilmoqda..."
+      },
+      {
+        "timestamp": "2026-12-16T09:32:26.578Z",
+        "timeStr": "14:32:26",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  🖼️ Slayd [2/13] (phonetics) yaratilmoqda..."
+      },
+      {
+        "timestamp": "2026-12-16T09:33:29.709Z",
+        "timeStr": "14:33:29",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  🖼️ Slayd [3/13] (vocab) yaratilmoqda..."
+      },
+      {
+        "timestamp": "2026-12-16T09:35:46.854Z",
+        "timeStr": "14:35:46",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  🖼️ Slayd [4/13] (vocab) yaratilmoqda..."
+      },
+      {
+        "timestamp": "2026-12-16T09:38:47.818Z",
+        "timeStr": "14:38:47",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  🖼️ Slayd [5/13] (grammar) yaratilmoqda..."
+      },
+      {
+        "timestamp": "2026-12-16T09:40:35.397Z",
+        "timeStr": "14:40:35",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  🖼️ Slayd [6/13] (mistakes) yaratilmoqda..."
+      },
+      {
+        "timestamp": "2026-12-16T09:43:00.853Z",
+        "timeStr": "14:43:00",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  🖼️ Slayd [7/13] (dialogue) yaratilmoqda..."
+      },
+      {
+        "timestamp": "2026-12-16T09:46:39.792Z",
+        "timeStr": "14:46:39",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  🖼️ Slayd [8/13] (vocab) yaratilmoqda..."
+      },
+      {
+        "timestamp": "2026-12-16T09:48:53.047Z",
+        "timeStr": "14:48:53",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  🖼️ Slayd [9/13] (reading) yaratilmoqda..."
+      },
+      {
+        "timestamp": "2026-12-16T09:52:13.845Z",
+        "timeStr": "14:52:13",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  🖼️ Slayd [10/13] (speaking_drill) yaratilmoqda..."
+      },
+      {
+        "timestamp": "2026-12-16T09:55:29.939Z",
+        "timeStr": "14:55:29",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  🖼️ Slayd [11/13] (culture) yaratilmoqda..."
+      },
+      {
+        "timestamp": "2026-12-16T09:56:29.136Z",
+        "timeStr": "14:56:29",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  🖼️ Slayd [12/13] (quiz) yaratilmoqda..."
+      },
+      {
+        "timestamp": "2026-12-16T10:00:33.718Z",
+        "timeStr": "15:00:33",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  🖼️ Slayd [13/13] (summary) yaratilmoqda..."
+      },
+      {
+        "timestamp": "2026-12-16T10:01:57.886Z",
+        "timeStr": "15:01:57",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  🛡️ Sifat tekshiruvi (AI Quality Inspector)..."
+      },
+      {
+        "timestamp": "2026-12-16T10:03:24.373Z",
+        "timeStr": "15:03:24",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  ✨ Sifat 100% tasdiqlandi: Studio Pro 1080p 24fps va Loudnorm Ovoz!"
+      },
+      {
+        "timestamp": "2026-12-16T10:03:24.478Z",
+        "timeStr": "15:03:24",
+        "nodeName": "MASTER_STUDIO_PRO",
+        "stage": "info",
+        "message": "  ☁️ To'g'ridan-to'g'ri 5TB Google Drive ga tartibli papkaga yuklanmoqda..."
       }
     ]
   },

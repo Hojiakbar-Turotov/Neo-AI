@@ -5,8 +5,8 @@
 const fs = require('fs');
 const path = require('path');
 const puppeteer = require('puppeteer-core');
-const { buildLessonData } = require('./lesson_curriculum_builder');
-const { LANGUAGES_77 } = require('./languages_catalog');
+const { buildLessonDataAsync } = require('./lesson_curriculum_builder');
+const { LANGUAGES_77, ALL_LANGUAGES_WITH_MULTI } = require('./languages_catalog');
 const { getDonationLinks } = require('../donation_config');
 
 let QRCode = null;
@@ -210,13 +210,14 @@ async function generateLessonPdf(courseId = 'english', lessonNumber = 1, options
     } catch (e) {}
   }
 
-  const langMeta = LANGUAGES_77.find(l => l.id === cleanCourse) || {
+  const allLangs = ALL_LANGUAGES_WITH_MULTI || LANGUAGES_77;
+  const langMeta = allLangs.find(l => l.id === cleanCourse) || {
     id: cleanCourse,
     name: cleanCourse === 'turkish' ? 'Turk tili' : (cleanCourse === 'russian' ? 'Rus tili' : cleanCourse),
     flag: cleanCourse === 'turkish' ? '🇹🇷' : (cleanCourse === 'russian' ? '🇷🇺' : '🌍'),
     native: cleanCourse
   };
-  const lesson = buildLessonData(langMeta, safeNum);
+  const lesson = await buildLessonDataAsync(langMeta, safeNum);
   const donateLinks = getDonationLinks();
 
   let qrDataUri = null;

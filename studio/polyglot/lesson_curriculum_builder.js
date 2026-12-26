@@ -4,8 +4,10 @@
 
 const {
   getEnrichedLessonDataset,
-  getEnrichedLessonDatasetAsync
+  getEnrichedLessonDatasetAsync,
+  containsEnglishGrammarLeak
 } = require('./authentic_multilingual_db');
+const { resolveEffectiveLangId } = require('./multilingual_lesson_translator');
 const { LANGUAGES_77, MULTI_AUDIENCE_COURSES } = require('./languages_catalog');
 const { AUDIENCE_PROFILES, parseMultiAudienceCourse } = require('./multi_audience_catalog');
 const geminiStudio = require('./gemini_studio_engine');
@@ -204,20 +206,37 @@ function _composeLessonFromDataset(rawLangMeta, safeNum, dataset, enrichment = n
 
   const bp = {
     ...(dataset.blueprint || {}),
-    ...(rusOfficial ? {
+    ...(rusOfficial && dataset.isAuthenticRussian ? {
       topic: rusOfficial.title || dataset.blueprint.topic,
       grammarTopic: rusOfficial.category || dataset.blueprint.grammarTopic,
       levelLabel: rusOfficial.level || dataset.blueprint.levelLabel
     } : {})
   };
   const p = dataset.profile;
+  const effectiveLangId = resolveEffectiveLangId(langMeta);
+  const studio = enrichment || geminiStudio.buildDeterministicStudioEnrichment(langMeta, safeNum, dataset);
+
+  // If Gemini provided authentic languageGrammar and it passes non-English check, apply it to Slide 5
+  const effectiveGrammarRule = { ...(p.grammarRule || {}) };
+  if (studio && studio.languageGrammar && studio.languageGrammar.title && studio.languageGrammar.formula) {
+    const g = studio.languageGrammar;
+    const isSafe = effectiveLangId === 'english' || (
+      !containsEnglishGrammarLeak(g.title) &&
+      !containsEnglishGrammarLeak(g.formula) &&
+      !containsEnglishGrammarLeak(g.tip)
+    );
+    if (isSafe) {
+      effectiveGrammarRule.title = g.title;
+      effectiveGrammarRule.formula = g.formula;
+      if (g.tip) effectiveGrammarRule.tip = g.tip;
+      bp.grammarTopic = g.title;
+    }
+  }
   const v1 = dataset.vocabPart1;
   const v2 = dataset.vocabPart2;
   const v3 = dataset.vocabPart3;
   const baseDl = dataset.dialogueLines || [];
   const baseQq = dataset.quizQuestions || [];
-
-  const studio = enrichment || geminiStudio.buildDeterministicStudioEnrichment(langMeta, safeNum, dataset);
 
   // CEFR murakkablashuv parametrlar:
   // A1 (1..35): 12 slayd, 4 dialog, 2 mashq, 3 test
@@ -342,15 +361,15 @@ function _composeLessonFromDataset(rawLangMeta, safeNum, dataset, enrichment = n
     cefr: bp.cefr,
     visualThemeId: bp.visualThemeId,
     badge: `Grammatik Qoida (${bp.cefr})`,
-    title: p.grammarRule.title,
-    subtitle: p.grammarRule.desc,
-    formula: p.grammarRule.formula,
-    tip: p.grammarRule.tip,
+    title: effectiveGrammarRule.title,
+    subtitle: effectiveGrammarRule.desc,
+    formula: effectiveGrammarRule.formula,
+    tip: effectiveGrammarRule.tip,
     examples: [
       { target: gramEx1.target, pron: gramEx1.pron, uzbek: gramEx1.uzbek },
       { target: gramEx2.target, pron: gramEx2.pron, uzbek: gramEx2.uzbek }
     ],
-    narration: `Endi bugungi grammatik qoidani chuqur tahlil qilamiz: ${p.grammarRule.title}. ${p.grammarRule.desc} Ekrandagi tuzilmaga e'tibor bering: ${p.grammarRule.formula}. Misollar: [TARGET: ${gramEx1.target}] ("${gramEx1.uzbek}") hamda [TARGET: ${gramEx2.target}] ("${gramEx2.uzbek}"). Muhim eslatma: ${p.grammarRule.tip}`
+    narration: `Endi bugungi grammatik qoidani chuqur tahlil qilamiz: ${effectiveGrammarRule.title}. ${effectiveGrammarRule.desc} Ekrandagi tuzilmaga e'tibor bering: ${effectiveGrammarRule.formula}. Misollar: [TARGET: ${gramEx1.target}] ("${gramEx1.uzbek}") hamda [TARGET: ${gramEx2.target}] ("${gramEx2.uzbek}"). Muhim eslatma: ${effectiveGrammarRule.tip}`
   });
 
   // 6. KENG TARQALGAN XATOLAR VA TUZATISH — Sub-segment animatsiyali

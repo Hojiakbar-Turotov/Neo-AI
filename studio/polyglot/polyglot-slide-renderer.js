@@ -554,14 +554,20 @@ class PolyglotSlideRenderer {
     /* MAIN CONTENT WRAPPER */
     .content {
       position: absolute;
-      top: 140px;
+      top: 136px;
       left: 70px;
       right: 70px;
-      bottom: 90px;
+      bottom: 84px;
       z-index: 10;
       display: flex;
       flex-direction: column;
+      justify-content: flex-start;
+      padding-top: 8px;
+      overflow: hidden;
+    }
+    .content:has(.intro-grid) {
       justify-content: center;
+      padding-top: 0;
     }
 
     /* INTRO LAYOUT */
@@ -645,7 +651,8 @@ class PolyglotSlideRenderer {
 
     /* LESSON VOCAB / GRAMMAR CARDS LAYOUT */
     .slide-heading {
-      margin-bottom: 30px;
+      margin-bottom: 22px;
+      flex-shrink: 0;
     }
     .slide-badge {
       display: inline-block;
@@ -662,9 +669,10 @@ class PolyglotSlideRenderer {
     }
     .slide-title-main {
       font-family: 'Outfit', sans-serif;
-      font-size: 52px;
+      font-size: 46px;
       font-weight: 900;
       color: #ffffff;
+      line-height: 1.15;
     }
     .slide-desc-main {
       font-size: 24px;
@@ -675,18 +683,18 @@ class PolyglotSlideRenderer {
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 28px;
+      gap: 20px;
     }
     .vocab-card {
       background: linear-gradient(135deg, rgba(22, 31, 53, 0.9), rgba(15, 23, 42, 0.95));
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-left: 6px solid #3b82f6;
       border-radius: 20px;
-      padding: 26px 30px;
+      padding: 20px 26px;
       box-shadow: 0 12px 30px rgba(0,0,0,0.35);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
       position: relative;
     }
     .vocab-card:nth-child(2) { border-left-color: #10b981; }
@@ -695,11 +703,14 @@ class PolyglotSlideRenderer {
 
     .word-target {
       font-family: 'Outfit', sans-serif;
-      font-size: 52px;
+      font-size: 36px;
       font-weight: 900;
       color: #ffffff;
-      line-height: 1.1;
-      letter-spacing: -0.5px;
+      line-height: 1.18;
+      letter-spacing: -0.3px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      padding-right: 124px;
     }
     .word-pron {
       font-size: 22px;
@@ -730,37 +741,47 @@ class PolyglotSlideRenderer {
     .phonetics-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
+      gap: 22px;
     }
     .phonetic-card {
       background: linear-gradient(135deg, rgba(20, 28, 48, 0.9), rgba(15, 23, 42, 0.95));
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-left: 6px solid #38bdf8;
       border-radius: 20px;
-      padding: 24px 28px;
+      padding: 22px 26px;
       display: flex;
-      align-items: center;
-      gap: 20px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      min-width: 0;
+      overflow: hidden;
     }
     .sound-badge {
-      font-size: 32px;
+      font-size: 26px;
       font-weight: 900;
       color: #38bdf8;
       background: rgba(56, 189, 248, 0.15);
       border: 1px solid rgba(56, 189, 248, 0.3);
-      width: 90px;
-      height: 90px;
-      border-radius: 16px;
-      display: flex;
+      min-width: 96px;
+      max-width: 100%;
+      width: fit-content;
+      min-height: 54px;
+      height: auto;
+      padding: 10px 20px;
+      border-radius: 14px;
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       flex-shrink: 0;
-      text-align: center;
+      text-align: left;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
-    .sound-info { display: flex; flex-direction: column; gap: 6px; }
-    .sound-name { font-size: 24px; font-weight: 800; color: #fff; }
-    .sound-desc { font-size: 19px; color: #94a3b8; }
-    .sound-example { font-size: 19px; color: #fde047; font-weight: 700; }
+    .sound-info { display: flex; flex-direction: column; gap: 6px; min-width: 0; width: 100%; }
+    .sound-name { font-size: 22px; font-weight: 800; color: #fff; line-height: 1.3; overflow-wrap: anywhere; }
+    .sound-desc { font-size: 18px; color: #94a3b8; line-height: 1.35; }
+    .sound-example { font-size: 18px; color: #fde047; font-weight: 700; line-height: 1.35; }
 
     /* GRAMMAR LAYOUT */
     .grammar-wrapper {
@@ -808,8 +829,8 @@ class PolyglotSlideRenderer {
     .dialogue-list {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      max-width: 1400px;
+      gap: 12px;
+      max-width: 1460px;
       margin: 0 auto;
       width: 100%;
     }
@@ -841,16 +862,16 @@ class PolyglotSlideRenderer {
       background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 20px;
-      padding: 18px 26px;
-      max-width: 800px;
+      padding: 14px 24px;
+      max-width: 960px;
     }
     .dialogue-row.reply .d-bubble {
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(6, 78, 59, 0.3));
       border-color: rgba(16, 185, 129, 0.3);
     }
-    .d-target { font-size: 32px; font-weight: 800; color: #fff; }
-    .d-pron { font-size: 19px; color: #38bdf8; font-family: monospace; margin: 2px 0 4px 0; }
-    .d-uzbek { font-size: 21px; color: #fde047; font-weight: 700; }
+    .d-target { font-size: 27px; font-weight: 800; color: #fff; line-height: 1.25; overflow-wrap: anywhere; }
+    .d-pron { font-size: 17px; color: #38bdf8; font-family: monospace; margin: 2px 0 4px 0; overflow-wrap: anywhere; }
+    .d-uzbek { font-size: 19px; color: #fde047; font-weight: 700; }
 
     /* CULTURE LAYOUT */
     .culture-card {

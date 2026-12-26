@@ -86,7 +86,8 @@ const LANGUAGE_ISO_MAP = {
   macedonian: 'mk',
   belarusian: 'be',
   russian: 'ru',
-  turkish: 'tr'
+  turkish: 'tr',
+  uzbek: 'uz'
 };
 
 const BUNDLED_CURRICULA_DIR = path.join(__dirname, 'curricula');
@@ -159,13 +160,34 @@ function buildLatinPhoneticGuide(targetText, langId) {
   return s.slice(0, 95);
 }
 
+function resolveEffectiveLangId(langMeta) {
+  if (!langMeta) return 'english';
+  if (langMeta.targetLangId) {
+    return String(langMeta.targetLangId).toLowerCase().trim();
+  }
+  const rawId = String(langMeta.id || langMeta.course || '').toLowerCase().trim();
+  if (!rawId) return 'english';
+  const multiMatch = rawId.match(/^(?:ru|en|tr)_([a-z_]+)$/);
+  if (multiMatch && LANGUAGE_ISO_MAP[multiMatch[1]]) {
+    return multiMatch[1];
+  }
+  return rawId;
+}
+
 function cleanTranslitOutput(rawPron) {
-  return String(rawPron || '')
-    .replace(/^[(\[（【]*\s*\d{1,2}\s*[)\]）】.:：\-]*\s*/, '')
-    .replace(/^'+|'+$/g, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, 95);
+  let s = String(rawPron || '').trim();
+  // Collapse spaced multi-digit markers like "( 1 3)" -> "(13)" before stripping
+  s = s.replace(/^([(\[（【\u200E\u200F]*)\s*(\d)\s+(\d)\s*([)\]）】.:：\-]+)/, '$1$2$3$4');
+  s = s.replace(/^[(\[（【\u200E\u200F]*\s*[\d\s]{1,4}\s*[)\]）】.:：\-]+\s*/, '');
+  s = s.replace(/^'+|'+$/g, '');
+  s = s.replace(/\s+\./g, '.').replace(/\s+,/g, ',').replace(/\s+/g, ' ').trim();
+  return s.slice(0, 95);
+}
+
+function cleanTargetOutput(rawTarget) {
+  let s = String(rawTarget || '').trim();
+  s = _stripLeadingMarker(s);
+  return s.replace(/\s+/g, ' ').trim();
 }
 
 // So'rovlarni navbat bilan (380ms oraliqda) yuborish — 429 xatolikdan 100% himoya
@@ -208,34 +230,57 @@ function _httpsRequest(hostname, reqPath, method, headers, bodyStr) {
 }
 
 function _normalizeDigits(str) {
-  return String(str || '').replace(/[\u0660-\u0669\u06F0-\u06F9\u0966-\u096F\u09E6-\u09EF\u1040-\u1049\uFF10-\uFF19]/g, (ch) => {
+  return String(str || '').replace(/[\u0660-\u0669\u06F0-\u06F9\u0966-\u096F\u09E6-\u09EF\u0A66-\u0A6F\u0AE6-\u0AEF\u0BE6-\u0BEF\u0C66-\u0C6F\u0DE6-\u0DEF\u0E50-\u0E59\u1040-\u1049\u17E0-\u17E9\uFF10-\uFF19]/g, (ch) => {
     const code = ch.charCodeAt(0);
-    if (code >= 0x0660 && code <= 0x0669) return String(code - 0x0660);
-    if (code >= 0x06F0 && code <= 0x06F9) return String(code - 0x06F0);
-    if (code >= 0x0966 && code <= 0x096F) return String(code - 0x0966);
-    if (code >= 0x09E6 && code <= 0x09EF) return String(code - 0x09E6);
-    if (code >= 0x1040 && code <= 0x1049) return String(code - 0x1040);
-    if (code >= 0xFF10 && code <= 0xFF19) return String(code - 0xFF10);
+    if (code >= 0x0660 && code <= 0x0669) return String(code - 0x0660); // Arabic-Indic
+    if (code >= 0x06F0 && code <= 0x06F9) return String(code - 0x06F0); // Extended Arabic-Indic
+    if (code >= 0x0966 && code <= 0x096F) return String(code - 0x0966); // Devanagari
+    if (code >= 0x09E6 && code <= 0x09EF) return String(code - 0x09E6); // Bengali
+    if (code >= 0x0A66 && code <= 0x0A6F) return String(code - 0x0A66); // Gurmukhi
+    if (code >= 0x0AE6 && code <= 0x0AEF) return String(code - 0x0AE6); // Gujarati
+    if (code >= 0x0BE6 && code <= 0x0BEF) return String(code - 0x0BE6); // Tamil
+    if (code >= 0x0C66 && code <= 0x0C6F) return String(code - 0x0C66); // Telugu
+    if (code >= 0x0DE6 && code <= 0x0DEF) return String(code - 0x0DE6); // Sinhala
+    if (code >= 0x0E50 && code <= 0x0E59) return String(code - 0x0E50); // Thai
+    if (code >= 0x1040 && code <= 0x1049) return String(code - 0x1040); // Myanmar
+    if (code >= 0x17E0 && code <= 0x17E9) return String(code - 0x17E0); // Khmer
+    if (code >= 0xFF10 && code <= 0xFF19) return String(code - 0xFF10); // Fullwidth
     return ch;
   });
 }
 
+function _collapseSpacedMarkerDigits(str) {
+  let s = String(str || '').trim();
+  // Fixes Burmese / Asian transliteration markers like "( 1 0)" or "( 1 3 )" -> "(10)" / "(13)"
+  s = s.replace(/^([(\[（【\u200E\u200F]*)\s*(\d)\s+(\d)\s*([)\]）】.:：\-]+)/, '$1$2$3$4');
+  return s;
+}
+
 function _stripLeadingMarker(str) {
-  const s = String(str || '').trim();
-  return s.replace(/^[(\[（【\u200E\u200F]*\s*[\d\u0660-\u0669\u06F0-\u06F9\u0966-\u096F\u09E6-\u09EF\u1040-\u1049\uFF10-\uFF19]{1,2}\s*[)\]）】.:：\-]+\s*/, '').trim();
+  let s = _collapseSpacedMarkerDigits(_normalizeDigits(str));
+  s = s.replace(/^[(\[（【\u200E\u200F]*\s*\d{1,2}\s*[)\]）】.:：\-]+\s*/, '').trim();
+  return s;
 }
 
 function _parseNumberedBlock(rawBlock, expectedCount) {
   const map = new Map();
   if (!rawBlock) return map;
-  const lines = String(rawBlock).split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  let normalizedBlock = String(rawBlock);
+  let lines = normalizedBlock.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  // Japanese (ja) sometimes returns all romaji on a single line like "(1) ... (2) ... (3) ..."
+  if (lines.length < expectedCount && (normalizedBlock.match(/[(\[（【]\s*\d{1,2}\s*[)\]）】]/g) || []).length >= Math.max(3, expectedCount - 2)) {
+    lines = normalizedBlock
+      .split(/(?=[(\[（【]\s*\d{1,2}\s*[)\]）】])/)
+      .map(l => l.trim())
+      .filter(Boolean);
+  }
   for (const line of lines) {
-    // Supports (1), （1）, (۱), (١), (१), [1], 1), 1. across Latin/CJK/RTL/Indic scripts
-    const m = line.match(/^[(\[（【\u200E\u200F]*\s*([\d\u0660-\u0669\u06F0-\u06F9\u0966-\u096F\u09E6-\u09EF\u1040-\u1049\uFF10-\uFF19]{1,2})\s*[)\]）】.:：\-]+\s*(.+)$/);
+    const normLine = _collapseSpacedMarkerDigits(_normalizeDigits(line));
+    const m = normLine.match(/^[(\[（【\u200E\u200F]*\s*(\d{1,2})\s*[)\]）】.:：\-]+\s*(.+)$/);
     if (m) {
-      const idx = Number(_normalizeDigits(m[1])) - 1;
+      const idx = Number(m[1]) - 1;
       if (idx >= 0 && idx < expectedCount && !map.has(idx)) {
-        map.set(idx, m[2].trim());
+        map.set(idx, _stripLeadingMarker(m[2].trim()));
       }
     }
   }
@@ -308,8 +353,8 @@ async function _translate16BatchRaw(isoCode, englishLines) {
 
       if (transMap.size >= englishLines.length - 1) {
         return englishLines.map((orig, idx) => ({
-          target: transMap.get(idx) || orig,
-          pron: pronMap.get(idx) || ''
+          target: cleanTargetOutput(transMap.get(idx) || orig),
+          pron: cleanTranslitOutput(pronMap.get(idx) || '')
         }));
       }
     } catch (err) {
@@ -382,7 +427,7 @@ function buildEnglishDirectPayload(spec) {
 
 async function getTranslatedLessonItemsAsync(langMeta, lessonNumber = 1) {
   const safeNum = Math.max(1, Math.min(200, Math.floor(Number(lessonNumber) || 1)));
-  const langId = (langMeta && (langMeta.id || langMeta.course)) || 'english';
+  const langId = resolveEffectiveLangId(langMeta);
   const spec = getProgressiveLessonSpec(safeNum);
 
   if (langId === 'english') {
@@ -391,26 +436,54 @@ async function getTranslatedLessonItemsAsync(langMeta, lessonNumber = 1) {
 
   const cached = readCachedLessonTranslation(langId, safeNum);
   if (cached) {
-    return cached;
+    // Also sanitize any legacy marker residue when reading cache
+    const cleanArr = (arr) => (arr || []).map(it => ({
+      ...it,
+      target: cleanTargetOutput(it.target),
+      pron: cleanTranslitOutput(it.pron)
+    }));
+    const allCached = [...cleanArr(cached.v1), ...cleanArr(cached.v2), ...cleanArr(cached.v3), ...cleanArr(cached.dl)];
+    const allOrig = [...spec.v1, ...spec.v2, ...spec.v3, ...spec.dl];
+    let sameEn = 0;
+    for (let i = 0; i < Math.min(allCached.length, allOrig.length); i++) {
+      if (allCached[i].target.toLowerCase() === allOrig[i].enTarget.toLowerCase()) sameEn++;
+    }
+    if (sameEn <= Math.floor(allOrig.length / 2)) {
+      return {
+        ...cached,
+        langId,
+        v1: cleanArr(cached.v1),
+        v2: cleanArr(cached.v2),
+        v3: cleanArr(cached.v3),
+        dl: cleanArr(cached.dl)
+      };
+    }
   }
 
-  const isoCode = LANGUAGE_ISO_MAP[langId] || 'en';
+  const isoCode = LANGUAGE_ISO_MAP[langId];
+  if (!isoCode) {
+    throw new Error(`Tarjima uchun ISO kodi topilmadi: "${langId}" (ingliz tiliga qulab tushish bloklandi!)`);
+  }
   const all16 = [...spec.v1, ...spec.v2, ...spec.v3, ...spec.dl];
   const englishStrings = all16.map(x => x.enTarget);
 
   const translated16 = await translate16BatchQueued(isoCode, englishStrings);
 
+  // Post-translation English-leak guard
+  let exactEnglishMatches = 0;
   const finalized16 = all16.map((orig, idx) => {
-    let target = (translated16[idx] && translated16[idx].target) ? translated16[idx].target : orig.enTarget;
-    let pron = (translated16[idx] && translated16[idx].pron) ? translated16[idx].pron : '';
+    let target = (translated16[idx] && translated16[idx].target) ? cleanTargetOutput(translated16[idx].target) : orig.enTarget;
+    let pron = (translated16[idx] && translated16[idx].pron) ? cleanTranslitOutput(translated16[idx].pron) : '';
 
     if (langId === 'karakalpak') {
       target = cyrillicKazakhToKarakalpakLatin(target);
       pron = buildLatinPhoneticGuide(target, langId);
     } else if (!pron) {
       pron = buildLatinPhoneticGuide(target, langId);
-    } else {
-      pron = cleanTranslitOutput(pron);
+    }
+
+    if (target.trim().toLowerCase() === orig.enTarget.trim().toLowerCase()) {
+      exactEnglishMatches++;
     }
 
     return {
@@ -419,6 +492,10 @@ async function getTranslatedLessonItemsAsync(langMeta, lessonNumber = 1) {
       uzbek: orig.uzbek
     };
   });
+
+  if (exactEnglishMatches > Math.floor(all16.length / 2)) {
+    throw new Error(`Tarjima tekshiruvida xato: "${langId}" darsining ${exactEnglishMatches}/${all16.length} iborasi inglizcha qolib ketdi!`);
+  }
 
   const payload = {
     langId,
@@ -437,24 +514,41 @@ async function getTranslatedLessonItemsAsync(langMeta, lessonNumber = 1) {
 
 function getTranslatedLessonItemsSync(langMeta, lessonNumber = 1) {
   const safeNum = Math.max(1, Math.min(200, Math.floor(Number(lessonNumber) || 1)));
-  const langId = (langMeta && (langMeta.id || langMeta.course)) || 'english';
+  const langId = resolveEffectiveLangId(langMeta);
   const spec = getProgressiveLessonSpec(safeNum);
 
   if (langId === 'english') {
     return buildEnglishDirectPayload(spec);
   }
   const cached = readCachedLessonTranslation(langId, safeNum);
-  if (cached) return cached;
+  if (cached) {
+    const cleanArr = (arr) => (arr || []).map(it => ({
+      ...it,
+      target: cleanTargetOutput(it.target),
+      pron: cleanTranslitOutput(it.pron)
+    }));
+    return {
+      ...cached,
+      langId,
+      v1: cleanArr(cached.v1),
+      v2: cleanArr(cached.v2),
+      v3: cleanArr(cached.v3),
+      dl: cleanArr(cached.dl)
+    };
+  }
 
-  // Sinxron chaqirilganda (masalan faqat jadval sarlavhasi kerak bo'lsa) dars mavzusi va tuzilmasi 100% saqlanadi
+  // Sinxron chaqirilganda kesh yo'q bo'lsa inglizcha iboralarni jim chiqarmasdan aniq belgilab qaytaramiz
   return buildEnglishDirectPayload(spec);
 }
 
 module.exports = {
   LANGUAGE_ISO_MAP,
   BUNDLED_CURRICULA_DIR,
+  resolveEffectiveLangId,
   resolveWritableCurriculaDir,
   readCachedLessonTranslation,
+  cleanTargetOutput,
+  cleanTranslitOutput,
   getTranslatedLessonItemsAsync,
   getTranslatedLessonItemsSync
 };

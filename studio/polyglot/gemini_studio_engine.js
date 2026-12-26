@@ -474,6 +474,15 @@ const STUDIO_ENRICH_SCHEMA = {
         required: ['target', 'uzbek']
       }
     },
+    languageGrammar: {
+      type: 'object',
+      properties: {
+        title: { type: 'string' },
+        formula: { type: 'string' },
+        tip: { type: 'string' }
+      },
+      required: ['title', 'formula', 'tip']
+    },
     scenePromptEn: { type: 'string' }
   },
   required: ['commonMistakes', 'speakingDrills', 'scenePromptEn']
@@ -532,6 +541,10 @@ async function generateStudioLessonEnrichment(langMeta, lessonNumber, dataset) {
     safeNum >= 36
       ? `- extraDialogueLines: ${safeNum >= 111 ? 3 : 2} natural follow-up dialogue turns in ${langName} extending the "${bp.scenario}" conversation.`
       : `- extraDialogueLines: [].`,
+    `- languageGrammar: authentic grammar explanation specifically for "${langName}" in Uzbek ("title", "formula", "tip"). ` +
+    (langId === 'english' || langMeta.targetLangId === 'english'
+      ? `Provide clear English formula and Uzbek tip.`
+      : `CRITICAL: Since this lesson is "${langName}" (NOT English!), NEVER include English grammar terms, English words, English formulas (no am/is/are, do/does, the, a/an, -ing, -ed, in order to), or uppercase/lowercase rules for scripts that have no case! Explain the REAL structure of "${langName}" in Uzbek.`),
     `- scenePromptEn: concise 1-sentence visual description in English for a warm editorial illustration depicting "${bp.scenario}" with NO text or letters.`
   ].join('\n');
 
@@ -574,6 +587,13 @@ async function generateStudioLessonEnrichment(langMeta, lessonNumber, dataset) {
               uzbek: String(l.uzbek || '').trim()
             })).filter(l => l.target && l.uzbek)
           : fallback.extraDialogueLines,
+        languageGrammar: (parsed.languageGrammar && parsed.languageGrammar.title && parsed.languageGrammar.formula)
+          ? {
+              title: String(parsed.languageGrammar.title).trim(),
+              formula: String(parsed.languageGrammar.formula).trim(),
+              tip: String(parsed.languageGrammar.tip || fallback.languageGrammar?.tip || '').trim()
+            }
+          : null,
         scenePromptEn: String(parsed.scenePromptEn || '').trim() || null
       };
       try { fs.writeFileSync(cachePath, JSON.stringify(merged, null, 2), 'utf8'); } catch (e) {}
